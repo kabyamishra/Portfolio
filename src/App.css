@@ -138,7 +138,6 @@ a {
   background-size: 180px 180px;
 }
 
-/* Navbar - Clean solid border without wireframe */
 .navbar {
   position: sticky;
   top: 12px;
@@ -161,8 +160,7 @@ a {
   align-items: center;
   border-radius: 10px;
   background: var(--nav-bg);
-  border: 1px solid var(--border);
-  border-bottom: 1.5px solid var(--border-strong);
+  border: 1px dashed var(--wireframe-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -330,7 +328,7 @@ a {
 
 .nav-social:hover {
   background: var(--surface);
-  border-color: var(--border);
+  border-color: var(--border-strong);
   color: var(--ink);
 }
 
@@ -380,7 +378,6 @@ a {
   display: none;
 }
 
-/* Page Layout */
 .page-container {
   position: relative;
   width: min(100% - 40px, 680px);
@@ -395,7 +392,6 @@ a {
 #skills,
 #projects,
 #contact,
-#analytics,
 .github-section {
   scroll-margin-top: 78px;
 }
@@ -415,7 +411,6 @@ a {
   transform: translate3d(0, 0, 0);
 }
 
-/* Hero Section - Clean borderless background for bee artwork */
 .hero {
   position: relative;
 }
@@ -424,15 +419,16 @@ a {
   position: relative;
   height: 260px;
   overflow: hidden;
-  border: none;
-  background: transparent;
+  border: 1px dashed var(--wireframe);
+  border-radius: 6px;
+  padding: 0 12px;
 }
 
 .art-top,
 .art-bottom {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 12px;
+  right: 12px;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -749,11 +745,9 @@ html[data-theme="light"] .hero-intro {
   display: none;
 }
 
-/* Sections With Wireframe Borders */
 .content-section,
 .github-section,
 .contact-section,
-.analytics-section,
 .profile-section {
   position: relative;
   margin: 18px 0 0;
@@ -767,21 +761,18 @@ html[data-theme="light"] .hero-intro {
 html[data-theme="light"] .content-section,
 html[data-theme="light"] .github-section,
 html[data-theme="light"] .contact-section,
-html[data-theme="light"] .analytics-section,
 html[data-theme="light"] .profile-section {
   background: rgba(242, 242, 240, 0.45);
 }
 
 .content-section h2,
-.section-heading h2,
-.analytics-section h2 {
+.section-heading h2 {
   font-size: clamp(24px, 3vw, 32px);
   line-height: 1.1;
   letter-spacing: 0.9px;
 }
 
-.eyebrow,
-.analytics-eyebrow {
+.eyebrow {
   display: inline-block;
   margin-bottom: 6px;
   color: var(--muted);
@@ -814,7 +805,6 @@ html[data-theme="light"] .profile-section {
   text-underline-offset: 4px;
 }
 
-/* Profile Grid */
 .profile-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -855,7 +845,6 @@ html[data-theme="light"] .profile-section {
   color: var(--muted);
 }
 
-/* About Content */
 .about-content {
   max-width: 640px;
 }
@@ -889,7 +878,6 @@ html[data-theme="light"] .profile-section {
   color: var(--ink);
 }
 
-/* GitHub Heatmap */
 .month-labels {
   display: flex;
   justify-content: space-between;
@@ -956,106 +944,6 @@ html[data-theme="light"] .profile-section {
   width: 9px;
 }
 
-/* Analytics Wireframe Block */
-.analytics-route-pill {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 4px 10px;
-  border: 1px dashed var(--wireframe-strong);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.2;
-}
-
-.va-top-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.va-stat-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 18px 20px;
-  border: 1px dashed var(--wireframe-strong);
-  border-radius: 4px;
-  background: rgba(12, 12, 14, 0.72);
-}
-
-html[data-theme="light"] .va-stat-card {
-  background: var(--surface);
-}
-
-.va-stat-label {
-  font-family: var(--font-main);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.va-stat-number {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: clamp(26px, 4vw, 34px);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.va-stat-delta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  color: #22c55e;
-}
-
-.va-chart-box {
-  border: 1px dashed var(--wireframe-strong);
-  border-radius: 4px;
-  padding: 16px 18px;
-  background: rgba(12, 12, 14, 0.72);
-}
-
-html[data-theme="light"] .va-chart-box {
-  background: var(--surface);
-}
-
-.va-chart-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.va-file-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 14px;
-  color: #4ade80;
-}
-
-.va-gear {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.analytics-status-msg {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text);
-}
-
-.analytics-status-msg code {
-  color: #4ade80;
-}
-
-/* Skills */
 .skills-categories {
   display: flex;
   flex-direction: column;
@@ -1106,7 +994,6 @@ html[data-theme="light"] .va-chart-box {
   font-size: 13px;
 }
 
-/* Projects */
 .projects-section > h2 {
   margin-bottom: 16px;
 }
@@ -1201,7 +1088,6 @@ html[data-theme="light"] .project-card {
   letter-spacing: 0.8px;
 }
 
-/* Contact */
 .contact-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -1281,7 +1167,6 @@ html[data-theme="light"] .project-card {
   color: var(--ink);
 }
 
-/* Quote */
 .quote-section {
   min-height: 120px;
 }
@@ -1338,7 +1223,6 @@ html[data-theme="light"] .project-card {
   }
 }
 
-/* Footer */
 .footer {
   position: relative;
   margin-top: 18px;
@@ -1383,12 +1267,10 @@ html[data-theme="light"] .project-card {
   text-decoration: none;
 }
 
-/* Handwritten Side Tags */
 #about::before,
 #skills::before,
 #projects::before,
 #contact::before,
-#analytics::before,
 .github-section::before {
   position: absolute;
   top: 22px;
@@ -1408,7 +1290,6 @@ html[data-theme="light"] .project-card {
 #skills::after,
 #projects::after,
 #contact::after,
-#analytics::after,
 .github-section::after {
   content: "";
   position: absolute;
@@ -1436,10 +1317,6 @@ html[data-theme="light"] .project-card {
   content: "my activity";
 }
 
-#analytics::before {
-  content: "live stats";
-}
-
 #skills::before {
   content: "things I use";
 }
@@ -1448,7 +1325,6 @@ html[data-theme="light"] .project-card {
   content: "say hello";
 }
 
-/* Knob Tracker */
 .knob-tracker {
   position: fixed;
   left: 34px;
@@ -1604,7 +1480,6 @@ html[data-theme="light"] .project-card {
   #skills::before,
   #projects::before,
   #contact::before,
-  #analytics::before,
   .github-section::before {
     top: 10px;
     right: 10px;
@@ -1616,7 +1491,6 @@ html[data-theme="light"] .project-card {
   #skills::after,
   #projects::after,
   #contact::after,
-  #analytics::after,
   .github-section::after {
     top: 26px;
     right: 28px;
@@ -1786,8 +1660,7 @@ html[data-theme="light"] .project-card {
   }
 
   .profile-grid,
-  .contact-grid,
-  .va-top-cards {
+  .contact-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
@@ -1806,7 +1679,6 @@ html[data-theme="light"] .project-card {
   .content-section,
   .github-section,
   .contact-section,
-  .analytics-section,
   .profile-section {
     padding: 20px 16px;
   }
