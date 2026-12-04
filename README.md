@@ -2,7 +2,7 @@
 
 building stuff on the internet & figuring things out along the way.
 
-![Iron Man GIF](https://media.giphy.com/media/AbYxDs20DECQw/giphy.gif)
+
 
 ---
 
