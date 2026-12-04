@@ -138,7 +138,7 @@ a {
   background-size: 180px 180px;
 }
 
-/* Navbar */
+/* Navbar - Clean solid border without wireframe */
 .navbar {
   position: sticky;
   top: 12px;
@@ -161,7 +161,8 @@ a {
   align-items: center;
   border-radius: 10px;
   background: var(--nav-bg);
-  border: 1px dashed var(--wireframe-strong);
+  border: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--border-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -329,7 +330,7 @@ a {
 
 .nav-social:hover {
   background: var(--surface);
-  border-color: var(--border-strong);
+  border-color: var(--border);
   color: var(--ink);
 }
 
@@ -379,7 +380,7 @@ a {
   display: none;
 }
 
-/* Container & Scroll Reveal */
+/* Page Layout */
 .page-container {
   position: relative;
   width: min(100% - 40px, 680px);
@@ -414,7 +415,7 @@ a {
   transform: translate3d(0, 0, 0);
 }
 
-/* Hero */
+/* Hero Section - Clean borderless background for bee artwork */
 .hero {
   position: relative;
 }
@@ -423,16 +424,15 @@ a {
   position: relative;
   height: 260px;
   overflow: hidden;
-  border: 1px dashed var(--wireframe);
-  border-radius: 6px;
-  padding: 0 12px;
+  border: none;
+  background: transparent;
 }
 
 .art-top,
 .art-bottom {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 0;
+  right: 0;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -749,7 +749,7 @@ html[data-theme="light"] .hero-intro {
   display: none;
 }
 
-/* Wireframe Sections */
+/* Sections With Wireframe Borders */
 .content-section,
 .github-section,
 .contact-section,
@@ -855,7 +855,7 @@ html[data-theme="light"] .profile-section {
   color: var(--muted);
 }
 
-/* About */
+/* About Content */
 .about-content {
   max-width: 640px;
 }
@@ -956,7 +956,7 @@ html[data-theme="light"] .profile-section {
   width: 9px;
 }
 
-/* Analytics Wireframe Section */
+/* Analytics Wireframe Block */
 .analytics-route-pill {
   display: inline-block;
   margin-bottom: 12px;
@@ -1014,7 +1014,7 @@ html[data-theme="light"] .va-stat-card {
 .va-chart-box {
   border: 1px dashed var(--wireframe-strong);
   border-radius: 4px;
-  padding: 16px 18px 14px;
+  padding: 16px 18px;
   background: rgba(12, 12, 14, 0.72);
 }
 
@@ -1027,7 +1027,7 @@ html[data-theme="light"] .va-chart-box {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .va-file-tag {
@@ -1044,100 +1044,15 @@ html[data-theme="light"] .va-chart-box {
   font-size: 14px;
 }
 
-.va-range-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.va-range-btn {
-  padding: 3px 6px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--muted);
+.analytics-status-msg {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
 }
 
-.va-range-btn:hover {
-  color: var(--ink);
-}
-
-.va-range-btn.is-active {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-
-.va-legend-row {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.va-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.va-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.va-dot-visitors {
-  background: #14b8a6;
-}
-
-.va-dot-views {
-  background: #f43f5e;
-}
-
-.va-svg-wrap {
-  width: 100%;
-  overflow: hidden;
-}
-
-.va-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.va-grid-line {
-  stroke: var(--border);
-  stroke-width: 1;
-}
-
-.va-axis-text {
-  fill: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
-}
-
-.va-line-visitors {
-  fill: none;
-  stroke: #14b8a6;
-  stroke-width: 2;
-  stroke-dasharray: 2 3;
-  stroke-linecap: round;
-}
-
-.va-line-views {
-  fill: none;
-  stroke: #f43f5e;
-  stroke-width: 2;
-  stroke-dasharray: 2 3;
-  stroke-linecap: round;
+.analytics-status-msg code {
+  color: #4ade80;
 }
 
 /* Skills */
@@ -1468,7 +1383,7 @@ html[data-theme="light"] .project-card {
   text-decoration: none;
 }
 
-/* Handwritten Side Labels */
+/* Handwritten Side Tags */
 #about::before,
 #skills::before,
 #projects::before,
@@ -1533,7 +1448,7 @@ html[data-theme="light"] .project-card {
   content: "say hello";
 }
 
-/* Rotary Section Knob */
+/* Knob Tracker */
 .knob-tracker {
   position: fixed;
   left: 34px;
