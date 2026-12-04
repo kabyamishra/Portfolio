@@ -389,6 +389,7 @@ a {
 #skills,
 #projects,
 #contact,
+#analytics,
 .github-section {
   scroll-margin-top: 78px;
 }
@@ -732,7 +733,8 @@ a {
 
 .content-section,
 .github-section,
-.contact-section {
+.contact-section,
+.analytics-section {
   position: relative;
   margin: 0;
   padding: 34px 0;
@@ -749,13 +751,15 @@ a {
 }
 
 .content-section h2,
-.section-heading h2 {
+.section-heading h2,
+.analytics-section h2 {
   font-size: clamp(24px, 3vw, 32px);
   line-height: 1.1;
   letter-spacing: 0.9px;
 }
 
-.eyebrow {
+.eyebrow,
+.analytics-eyebrow {
   display: inline-block;
   margin-bottom: 6px;
   color: var(--muted);
@@ -921,6 +925,64 @@ a {
 
 .heat-legend .heat-cell {
   width: 9px;
+}
+
+/* Analytics Section */
+.analytics-header {
+  margin-bottom: 18px;
+}
+
+.analytics-title {
+  margin: 0 0 6px;
+}
+
+.analytics-subtitle {
+  margin: 0;
+  max-width: 580px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.analytics-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 150ms ease;
+}
+
+.analytics-card:hover {
+  border-color: var(--border-strong);
+}
+
+.analytics-label {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+}
+
+.analytics-value {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.5vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0.6px;
+  color: var(--ink);
+}
+
+.analytics-meta {
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .skills-categories {
@@ -1236,6 +1298,7 @@ a {
 #skills::before,
 #projects::before,
 #contact::before,
+#analytics::before,
 .github-section::before {
   position: absolute;
   top: 34px;
@@ -1255,6 +1318,7 @@ a {
 #skills::after,
 #projects::after,
 #contact::after,
+#analytics::after,
 .github-section::after {
   content: "";
   position: absolute;
@@ -1280,6 +1344,10 @@ a {
 
 .github-section::before {
   content: "my activity";
+}
+
+#analytics::before {
+  content: "live stats";
 }
 
 #skills::before {
@@ -1445,6 +1513,7 @@ a {
   #skills::before,
   #projects::before,
   #contact::before,
+  #analytics::before,
   .github-section::before {
     top: 10px;
     right: 8px;
@@ -1456,6 +1525,7 @@ a {
   #skills::after,
   #projects::after,
   #contact::after,
+  #analytics::after,
   .github-section::after {
     top: 26px;
     right: 26px;
@@ -1625,9 +1695,14 @@ a {
   }
 
   .profile-grid,
-  .contact-grid {
+  .contact-grid,
+  .analytics-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .analytics-grid {
+    gap: 10px;
   }
 
   .profile-column {
@@ -1642,7 +1717,8 @@ a {
 
   .content-section,
   .github-section,
-  .contact-section {
+  .contact-section,
+  .analytics-section {
     padding: 36px 0 26px;
   }
 

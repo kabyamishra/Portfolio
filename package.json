@@ -12,6 +12,7 @@
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.82",
     "@types/three": "^0.187.0",
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.74.0",
     "react": "^19.3.1",

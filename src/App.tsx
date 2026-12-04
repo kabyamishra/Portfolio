@@ -9,6 +9,7 @@ import Quotes from "./Components/Quotes";
 import Contact from "./Components/Contact";
 import SectionTracker from "./Components/SectionTracker";
 import Footer from "./Components/Footer";
+import { AnalyticsSection } from './Components/AnalyticsSection';
 import ScrollReveal from "./Components/ScrollAnimation";
 import "./App.css";
 
@@ -26,6 +27,7 @@ function App() {
         <GitHubHeatmap />
         <Skills />
         <Projects />
+        <AnalyticsSection />
         <Contact />
         <Quotes />
         <Footer />
