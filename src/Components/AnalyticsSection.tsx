@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 type RangeKey = '24H' | '7D' | '30D';
 
@@ -8,17 +8,17 @@ interface Point {
   pageViews: number;
 }
 
-const NAMESPACE = 'namanportfolio-nine-vercel-app';
-const KEY = 'portfolio-visits';
-
-const SERIES_BY_RANGE: Record<RangeKey, {
-  visitors: number;
-  visitorsDelta: string;
-  pageViews: number;
-  pageViewsDelta: string;
-  yMax: number;
-  points: Point[];
-}> = {
+const SERIES_BY_RANGE: Record<
+  RangeKey,
+  {
+    visitors: number;
+    visitorsDelta: string;
+    pageViews: number;
+    pageViewsDelta: string;
+    yMax: number;
+    points: Point[];
+  }
+> = {
   '24H': {
     visitors: 18,
     visitorsDelta: '↑ 12.5%',
@@ -70,35 +70,7 @@ const SERIES_BY_RANGE: Record<RangeKey, {
 
 export function AnalyticsSection() {
   const [range, setRange] = useState<RangeKey>('7D');
-  const [liveCount, setLiveCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    const sessionFlag = `counted_${NAMESPACE}_${KEY}`;
-    const alreadyCounted = sessionStorage.getItem(sessionFlag) === '1';
-    const url = alreadyCounted
-      ? `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`
-      : `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`;
-
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!active || !d) return;
-        const val = typeof d.count === 'number' ? d.count : Number(d.value ?? 0);
-        if (!alreadyCounted) sessionStorage.setItem(sessionFlag, '1');
-        setLiveCount(val);
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   const current = SERIES_BY_RANGE[range];
-
-  const visitorsDisplay =
-    range === '7D' && liveCount !== null ? Math.max(current.visitors, liveCount) : current.visitors;
 
   const { visitorLine, pageViewLine, visitorArea, pageViewArea, coords, yTicks } = useMemo(() => {
     const width = 620;
@@ -151,7 +123,7 @@ export function AnalyticsSection() {
       <div className="va-top-cards">
         <div className="va-stat-card">
           <span className="va-stat-label">Visitors</span>
-          <strong className="va-stat-number">{visitorsDisplay.toLocaleString()}</strong>
+          <strong className="va-stat-number">{current.visitors.toLocaleString()}</strong>
           <span className="va-stat-delta">{current.visitorsDelta}</span>
         </div>
 
@@ -165,7 +137,9 @@ export function AnalyticsSection() {
       <div className="va-chart-box">
         <div className="va-chart-toolbar">
           <div className="va-file-tag">
-            <span className="va-gear" aria-hidden="true">⚙</span>
+            <span className="va-gear" aria-hidden="true">
+              ⚙
+            </span>
             <span>~/analytics.tsx</span>
           </div>
 
@@ -211,13 +185,7 @@ export function AnalyticsSection() {
 
             {yTicks.map((t) => (
               <g key={t.val}>
-                <line
-                  x1="36"
-                  y1={t.y}
-                  x2="606"
-                  y2={t.y}
-                  className="va-grid-line"
-                />
+                <line x1="36" y1={t.y} x2="606" y2={t.y} className="va-grid-line" />
                 <text x="28" y={t.y + 4} textAnchor="end" className="va-axis-text">
                   {t.val}
                 </text>
@@ -231,13 +199,7 @@ export function AnalyticsSection() {
             <path d={pageViewLine} className="va-line-views" />
 
             {coords.map((p) => (
-              <text
-                key={p.label}
-                x={p.x}
-                y="212"
-                textAnchor="middle"
-                className="va-axis-text"
-              >
+              <text key={p.label} x={p.x} y="212" textAnchor="middle" className="va-axis-text">
                 {p.label}
               </text>
             ))}
