@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import nmLogo from "../assets/nm-logo.png"; // adjust extension (.png or .jpg) if needed
 
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
@@ -54,9 +55,9 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-inner">
-        <a href="#home" className="logo">
+        <a href="#home" className="logo" aria-label="Naman Mishra">
           <span className="logo-wrap">
-            <span className="logo-text">Naman Mishra</span>
+            <img src={nmLogo} alt="NM Logo" className="navbar-logo-img" />
             <svg
               ref={creatureRef}
               className="logo-creature"
