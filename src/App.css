@@ -7,24 +7,22 @@
   --font-logo: "Instrument Serif", serif;
   --font-quote: "Cormorant Garamond", serif;
   --font-hand: "Caveat", cursive;
-  --bg: #07090b;
-  --surface: #111518;
+  --bg: #0c0c0e;
+  --surface: #141417;
   --ink: #f5f5f5;
   --text: #d4d4d8;
-  --muted: #8e8e93;
-  --border: #23292e;
-  --border-strong: #333b42;
-  --wireframe: rgba(255, 255, 255, 0.13);
-  --wireframe-hover: rgba(255, 255, 255, 0.25);
-  --nav-bg: rgba(10, 13, 16, 0.86);
-  --grid-dot: rgba(140, 215, 235, 0.05);
-  --noise-opacity: 0.04;
-  --glass-glow-1: rgba(56, 189, 218, 0.24);
-  --glass-glow-2: rgba(165, 235, 248, 0.16);
-  --glass-rib-light: rgba(185, 238, 250, 0.085);
-  --glass-rib-dark: rgba(0, 0, 0, 0.44);
-  --glass-opacity: 0.94;
-  --card-glass: rgba(15, 19, 23, 0.62);
+  --muted: #9a9aa0;
+  --border: #26262b;
+  --border-strong: #3a3a42;
+  --wireframe: rgba(255, 255, 255, 0.16);
+  --wireframe-hover: rgba(255, 255, 255, 0.3);
+  --nav-bg: rgba(12, 12, 14, 0.88);
+  --grid-dot: rgba(255, 255, 255, 0.055);
+  --noise-opacity: 0.06;
+  --bg-patch-1: rgba(255, 255, 255, 0.09);
+  --bg-patch-2: rgba(255, 255, 255, 0.05);
+  --bg-patch-3: rgba(0, 0, 0, 0.42);
+  --bg-hatch: rgba(255, 255, 255, 0.045);
   --knob-bg: #141417;
   --knob-cap: #1e1e22;
   --knob-dot: #2e2e34;
@@ -39,24 +37,22 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f4f9fb;
-  --surface: #eaf3f7;
+  --bg: #f3f3f1;
+  --surface: #e8e8e5;
   --ink: #111113;
   --text: #27272a;
-  --muted: #6e6e73;
-  --border: #d9e5ea;
-  --border-strong: #c5d5dc;
-  --wireframe: rgba(17, 17, 19, 0.14);
-  --wireframe-hover: rgba(17, 17, 19, 0.26);
-  --nav-bg: rgba(244, 249, 251, 0.86);
-  --grid-dot: rgba(14, 116, 144, 0.06);
-  --noise-opacity: 0.035;
-  --glass-glow-1: rgba(34, 168, 200, 0.18);
-  --glass-glow-2: rgba(255, 255, 255, 0.78);
-  --glass-rib-light: rgba(255, 255, 255, 0.62);
-  --glass-rib-dark: rgba(15, 23, 42, 0.08);
-  --glass-opacity: 0.86;
-  --card-glass: rgba(248, 252, 254, 0.72);
+  --muted: #68686e;
+  --border: #d4d4d0;
+  --border-strong: #bdbdb7;
+  --wireframe: rgba(17, 17, 19, 0.18);
+  --wireframe-hover: rgba(17, 17, 19, 0.34);
+  --nav-bg: rgba(243, 243, 241, 0.88);
+  --grid-dot: rgba(17, 17, 19, 0.06);
+  --noise-opacity: 0.045;
+  --bg-patch-1: rgba(17, 17, 19, 0.075);
+  --bg-patch-2: rgba(17, 17, 19, 0.04);
+  --bg-patch-3: rgba(255, 255, 255, 0.55);
+  --bg-hatch: rgba(17, 17, 19, 0.04);
   --knob-bg: #f1f1ef;
   --knob-cap: #ffffff;
   --knob-dot: #d4d4d0;
@@ -128,48 +124,45 @@ a {
   text-decoration: none;
 }
 
+/* Monochrome geometric & wireframe print background */
 .app {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 18% 22%, var(--glass-glow-1), transparent 45%),
-    radial-gradient(circle at 26% 86%, var(--glass-glow-2), transparent 46%),
+    polygon(0 0),
+    linear-gradient(122deg, var(--bg-patch-1) 0%, var(--bg-patch-1) 36%, transparent 36.4%),
+    linear-gradient(244deg, var(--bg-patch-2) 0%, var(--bg-patch-2) 48%, transparent 48.4%),
+    linear-gradient(156deg, transparent 54%, var(--bg-patch-3) 54.4%, var(--bg-patch-3) 84%, transparent 84.4%),
+    repeating-linear-gradient(
+      90deg,
+      var(--bg-hatch) 0px,
+      var(--bg-hatch) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
     radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    4px 100%,
+    22px 22px;
   color: var(--text);
   transition: background-color 220ms ease, color 220ms ease;
-}
-
-/* Fluted / Ribbed Glass Overlay behind content & bee */
-.app::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--glass-opacity);
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--glass-rib-dark) 0px,
-    var(--glass-rib-dark) 4px,
-    var(--glass-rib-light) 8px,
-    var(--glass-rib-dark) 13px
-  );
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
 }
 
 .app::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
   opacity: var(--noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 /* Navbar */
@@ -197,8 +190,6 @@ a {
   background: var(--nav-bg);
   border: 1px solid var(--border);
   border-bottom: 1.5px solid var(--border-strong);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
   overflow: visible;
 }
 
@@ -498,7 +489,7 @@ a {
   will-change: transform;
 }
 
-/* Glass + Wireframe Blocks */
+/* Pure Wireframe Blocks (no glass, no box fill) */
 .hero-intro {
   min-height: 132px;
   display: flex;
@@ -508,10 +499,8 @@ a {
   padding: 20px;
   border: 1px dashed var(--wireframe);
   border-radius: 8px;
-  background: var(--card-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: border-color 180ms ease, background 220ms ease;
+  background: transparent;
+  transition: border-color 180ms ease;
 }
 
 .hero-intro:hover {
@@ -720,7 +709,7 @@ a {
   font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.7px;
-  background: var(--surface);
+  background: transparent;
 }
 
 .hero-scroll {
@@ -730,7 +719,7 @@ a {
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
   transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
@@ -752,9 +741,7 @@ a {
   color: var(--muted);
   border: 1px dashed var(--wireframe);
   border-radius: 8px;
-  background: var(--card-glass);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: transparent;
 }
 
 .status-dot {
@@ -779,7 +766,7 @@ a {
   display: none;
 }
 
-/* Glass + Wireframe Section Containers */
+/* Pure Wireframe Section Containers */
 .content-section,
 .github-section,
 .contact-section,
@@ -789,11 +776,9 @@ a {
   padding: 24px 22px;
   border: 1px dashed var(--wireframe);
   border-radius: 8px;
-  background: var(--card-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: transparent;
   overflow: visible;
-  transition: border-color 180ms ease, background 220ms ease;
+  transition: border-color 180ms ease;
 }
 
 .content-section:hover,
@@ -876,7 +861,7 @@ a {
   color: var(--ink);
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--surface);
+  background: transparent;
 }
 
 .muted {
@@ -1009,7 +994,7 @@ a {
   padding: 5px 11px;
   border: 1px solid var(--border);
   border-radius: 5px;
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-heading);
   font-size: 14px;
@@ -1063,7 +1048,7 @@ a {
   font-family: var(--font-heading);
   font-size: 15px;
   color: var(--ink);
-  background: var(--surface);
+  background: transparent;
 }
 
 .project-details {
@@ -1099,7 +1084,7 @@ a {
   font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 0.6px;
-  background: var(--surface);
+  background: transparent;
 }
 
 .project-actions {
