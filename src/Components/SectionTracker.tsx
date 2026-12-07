@@ -1,106 +1,69 @@
 import { useEffect, useState } from "react";
 
-const SECTIONS = [
-  { id: "home", selector: "#home", label: "HOME", x: 54, y: -85 },
-  { id: "about", selector: "#about", label: "ABOUT", x: 70, y: -51 },
-  { id: "activity", selector: ".github-section", label: "ACTIVITY", x: 78, y: -17 },
-  { id: "skills", selector: "#skills", label: "SKILLS", x: 78, y: 17 },
-  { id: "projects", selector: "#projects", label: "PROJECTS", x: 70, y: 51 },
-  { id: "contact", selector: "#contact", label: "CONTACT", x: 54, y: 85 },
+const INDEX_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "hackathons", label: "Hackathons" },
+  { id: "activity", label: "Activity" },
+  { id: "open-source", label: "Open Source" },
+  { id: "skills", label: "Skills" },
+  { id: "blogs", label: "Blogs" },
 ];
 
-const TOTAL_DOTS = 11;
-
 export default function SectionTracker() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [vibrating, setVibrating] = useState(false);
+  const [activeId, setActiveId] = useState<string>("home");
 
   useEffect(() => {
-    const onScroll = () => {
-      const marker = window.innerHeight * 0.38;
-      let current = 0;
+    const handleScroll = () => {
+      const scrollMarker = window.scrollY + window.innerHeight * 0.32;
+      let current = "home";
 
-      SECTIONS.forEach((sec, idx) => {
-        const el = document.querySelector(sec.selector);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= marker) current = idx;
-      });
-
-      setActiveIndex((prev) => {
-        if (prev !== current) {
-          setVibrating(true);
-          window.setTimeout(() => setVibrating(false), 280);
+      for (const item of INDEX_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= scrollMarker) {
+          current = item.id;
         }
-        return current;
-      });
+      }
+
+      setActiveId(current);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const progress = activeIndex / (SECTIONS.length - 1);
-  const knobAngle = -135 + progress * 270;
-  const litDots = Math.round(progress * (TOTAL_DOTS - 1));
-
-  const jumpTo = (selector: string) => {
-    const el = document.querySelector(selector);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const cycleNext = () => {
-    const next = (activeIndex + 1) % SECTIONS.length;
-    jumpTo(SECTIONS[next].selector);
+  const handleNavigate = (id: string) => {
+    setActiveId(id);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    } else if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
-    <div className={`knob-tracker ${vibrating ? "is-vibrating" : ""}`}>
-      <div className="knob-dial-wrap">
-        <div className="knob-arc" aria-hidden="true">
-          {Array.from({ length: TOTAL_DOTS }).map((_, i) => {
-            const angle = -135 + (i / (TOTAL_DOTS - 1)) * 270;
-            return (
-              <span
-                key={i}
-                className={`knob-dot ${i <= litDots ? "is-lit" : ""}`}
-                style={{ transform: `rotate(${angle}deg) translateY(-43px)` }}
-              />
-            );
-          })}
-        </div>
-
-        <button
-          type="button"
-          onClick={cycleNext}
-          className="knob-button"
-          aria-label={`Current section: ${SECTIONS[activeIndex].label}`}
-        >
-          <span
-            className="knob-cap"
-            style={{ transform: `rotate(${knobAngle}deg)` }}
-          >
-            <span className="knob-pointer" />
-          </span>
-        </button>
-
-        <div className="knob-ring-cards" aria-label="Section navigation">
-          {SECTIONS.map((sec, idx) => (
-            <button
-              key={sec.id}
-              type="button"
-              onClick={() => jumpTo(sec.selector)}
-              className={`knob-ring-card ${idx === activeIndex ? "is-active" : ""}`}
-              style={{
-                transform: `translate(${sec.x}px, ${sec.y}px) translateY(-50%)`,
-              }}
-            >
-              {sec.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+    <aside className="side-index" aria-label="Page Index">
+      <div className="side-index-title">INDEX</div>
+      <ul className="side-index-list">
+        {INDEX_ITEMS.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+            <li key={item.id} className="side-index-item">
+              <button
+                type="button"
+                className={`side-index-link ${isActive ? "is-active" : ""}`}
+                onClick={() => handleNavigate(item.id)}
+              >
+                <span className="side-index-dash" aria-hidden="true" />
+                <span>{item.label}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
   );
 }

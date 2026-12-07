@@ -11,15 +11,12 @@
   --surface: #121215;
   --ink: #f5f5f5;
   --text: #d4d4d8;
-  --muted: #9a9aa0;
+  --muted: #8e8e96;
   --border: #242429;
   --border-strong: #383840;
   --wireframe: rgba(255, 255, 255, 0.16);
   --wireframe-hover: rgba(255, 255, 255, 0.36);
   --nav-bg: rgba(9, 9, 11, 0.9);
-  --knob-bg: #111114;
-  --knob-cap: radial-gradient(circle at 32% 28%, #2a2a30 0%, #17171b 68%, #101013 100%);
-  --knob-dot: #3a3a42;
   --heat-0: #1a1a1d;
   --heat-1: #3f3f46;
   --heat-2: #71717a;
@@ -34,15 +31,12 @@ html[data-theme="light"] {
   --surface: #eaeae6;
   --ink: #111113;
   --text: #27272a;
-  --muted: #68686e;
+  --muted: #8a8a90;
   --border: #d4d4ce;
   --border-strong: #b9b9b2;
   --wireframe: rgba(17, 17, 19, 0.18);
   --wireframe-hover: rgba(17, 17, 19, 0.38);
   --nav-bg: rgba(245, 245, 243, 0.9);
-  --knob-bg: #e7e7e3;
-  --knob-cap: radial-gradient(circle at 32% 28%, #ffffff 0%, #ecece8 70%, #dcdcd6 100%);
-  --knob-dot: #b8b8b0;
   --heat-0: #ecece9;
   --heat-1: #d4d4d8;
   --heat-2: #a1a1aa;
@@ -123,6 +117,87 @@ a {
 
 .app::before {
   content: none;
+}
+
+/* Left Simple INDEX Rail */
+.side-index {
+  position: fixed;
+  left: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.side-index-title {
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.side-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-index-item {
+  margin: 0;
+  padding: 0;
+}
+
+.side-index-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-main);
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: color 180ms ease, transform 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.side-index-dash {
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0;
+  transition: width 200ms ease, opacity 200ms ease;
+}
+
+.side-index-link:hover {
+  color: var(--text);
+}
+
+.side-index-link.is-active {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.side-index-link.is-active .side-index-dash {
+  width: 14px;
+  opacity: 0.65;
+}
+
+@media (max-width: 1180px) {
+  .side-index {
+    display: none;
+  }
 }
 
 /* Desktop Top-Right Sakura */
@@ -1339,178 +1414,6 @@ a {
   content: "say hello";
 }
 
-/* Stylish Monochrome Knob Tracker */
-.knob-tracker {
-  position: fixed;
-  left: 34px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 900;
-}
-
-.knob-dial-wrap {
-  position: relative;
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-}
-
-.knob-dial-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px dashed var(--wireframe);
-  pointer-events: none;
-  transition: border-color 180ms ease;
-}
-
-.knob-tracker:hover .knob-dial-wrap::before {
-  border-color: var(--wireframe-hover);
-}
-
-.knob-arc {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.knob-dot {
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--knob-dot);
-  transition: background 180ms ease, transform 180ms ease;
-}
-
-.knob-dot.is-lit {
-  background: var(--ink);
-  transform: scale(1.28);
-}
-
-.knob-button {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  padding: 5px;
-  border: 1px dashed var(--wireframe-hover);
-  border-radius: 50%;
-  background: var(--knob-bg);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.knob-button:hover {
-  border-style: solid;
-  border-color: var(--ink);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
-}
-
-.knob-button:active {
-  transform: scale(0.92);
-}
-
-.knob-cap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--knob-cap);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.knob-pointer {
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  width: 2.5px;
-  height: 13px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: var(--ink);
-  box-shadow: 0 0 6px rgba(245, 245, 245, 0.25);
-}
-
-.knob-tracker.is-vibrating .knob-button {
-  animation: knob-vibe 0.24s linear;
-}
-
-@keyframes knob-vibe {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-2px, 1px);
-  }
-  50% {
-    transform: translate(2px, -1px);
-  }
-  75% {
-    transform: translate(-1.5px, -1px);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-
-.knob-ring-cards {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-}
-
-.knob-ring-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 4px 10px;
-  border: 1px dashed var(--wireframe-hover);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-family: var(--font-heading);
-  font-size: 12px;
-  letter-spacing: 0.9px;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.knob-ring-card:hover {
-  border-style: solid;
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.knob-ring-card.is-active {
-  background: var(--ink);
-  border-style: solid;
-  border-color: var(--ink);
-  color: var(--bg);
-}
-
-@media (max-width: 1200px) {
-  .knob-tracker {
-    display: none;
-  }
-}
-
 @media (max-width: 1040px) {
   #about::before,
   #skills::before,
@@ -1769,8 +1672,7 @@ a {
     transition-duration: 0.01ms !important;
   }
 
-  .quote-caret,
-  .knob-tracker.is-vibrating .knob-button {
+  .quote-caret {
     animation: none;
   }
 }
