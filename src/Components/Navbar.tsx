@@ -34,9 +34,6 @@ export default function Navbar() {
       <div className="nav-inner">
         <a href="#home" className="logo" aria-label="Kabya Mishra">
           <span className="logo-wrap">
-            <span className="logo-red-tag" aria-hidden="true">
-              KM
-            </span>
             <img src={kmLogo} alt="KM Logo" className="navbar-logo-img" />
           </span>
         </a>

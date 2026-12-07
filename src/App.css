@@ -141,7 +141,7 @@ a {
 /* Navbar */
 .navbar {
   position: sticky;
-  top: 14px;
+  top: 12px;
   z-index: 1000;
   width: 100%;
   padding: 0 20px;
@@ -153,7 +153,7 @@ a {
   pointer-events: auto;
   width: 100%;
   max-width: 680px;
-  height: 54px;
+  height: 52px;
   margin: 0 auto;
   padding: 0 16px;
   display: flex;
@@ -168,38 +168,14 @@ a {
 }
 
 .logo {
-  position: relative;
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
 }
 
 .logo-wrap {
-  position: relative;
   display: inline-flex;
   align-items: center;
-}
-
-.logo-red-tag {
-  position: absolute;
-  top: -11px;
-  right: -12px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: #ef1830;
-  color: #ffffff;
-  font-family: var(--font-heading);
-  font-size: 11px;
-  letter-spacing: 0.8px;
-  line-height: 1.15;
-  transform: rotate(12deg);
-  pointer-events: none;
-  box-shadow: 0 2px 6px rgba(239, 24, 48, 0.35);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.logo:hover .logo-red-tag {
-  transform: rotate(17deg) translateY(-1px);
 }
 
 .navbar-logo-img {
@@ -208,11 +184,17 @@ a {
   display: block;
   object-fit: contain;
   flex-shrink: 0;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: lighten;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+html[data-theme="light"] .navbar-logo-img {
+  filter: invert(1) contrast(1.1);
+  mix-blend-mode: multiply;
 }
 
 .logo:hover .navbar-logo-img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .nav-actions {
@@ -1526,20 +1508,13 @@ html[data-theme="light"] .profile-section {
   }
 
   .navbar {
-    top: 12px;
+    top: 10px;
     padding: 0 16px;
   }
 
   .nav-inner {
-    height: 54px;
+    height: 52px;
     padding: 0 12px;
-  }
-
-  .logo-red-tag {
-    top: -10px;
-    right: -10px;
-    font-size: 10px;
-    padding: 1px 5px;
   }
 
   .navbar-logo-img {
