@@ -110,7 +110,7 @@ a {
   text-decoration: none;
 }
 
-/* Plain Matte Background (no pixelated grid/noise) */
+/* Plain Matte Background */
 .app {
   min-height: 100vh;
   position: relative;
@@ -414,17 +414,18 @@ a {
   transform: translate3d(0, 0, 0);
 }
 
-/* Hero Area */
+/* Hero & Clearly Visible Slightly Smaller Flower */
 .hero {
   position: relative;
 }
 
 .hero-art {
   position: relative;
-  height: 220px;
+  height: 255px;
   width: 100%;
   overflow: hidden;
   border: none;
+  border-radius: 0;
   background: transparent;
 }
 
@@ -450,6 +451,33 @@ a {
 
 .art-bottom {
   bottom: 10px;
+}
+
+.hero-motion-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  pointer-events: none;
+  overflow: hidden;
+  background: transparent;
+}
+
+.hero-motion-video {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  max-height: 215px;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  mix-blend-mode: normal;
+  opacity: 1;
+  display: block;
 }
 
 /* Pure Wireframe Hero Intro */
@@ -1607,7 +1635,16 @@ a {
   }
 
   .hero-art {
-    height: 170px;
+    height: 195px;
+  }
+
+  .hero-motion-wrap {
+    padding: 12px 8px;
+  }
+
+  .hero-motion-video {
+    max-width: 100%;
+    max-height: 155px;
   }
 
   .art-top,

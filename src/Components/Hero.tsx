@@ -35,7 +35,7 @@ export default function Hero() {
                 <img src={profilePhoto} alt="Naman Mishra" />
                 <span className="avatar-stamp-label">
                   <span className="stamp-mark">✦</span>
-                  <span className="stamp-title">KABYA</span>
+                  <span className="stamp-title">NAMAN</span>
                 </span>
               </span>
 
