@@ -7,25 +7,25 @@
   --font-logo: "Instrument Serif", serif;
   --font-quote: "Cormorant Garamond", serif;
   --font-hand: "Caveat", cursive;
-  --bg: #0c0c0e;
-  --surface: #141417;
+  --bg: #0a0a0c;
+  --surface: #131316;
   --ink: #f5f5f5;
   --text: #d4d4d8;
   --muted: #9a9aa0;
-  --border: #26262b;
-  --border-strong: #3a3a42;
-  --wireframe: rgba(255, 255, 255, 0.16);
-  --wireframe-hover: rgba(255, 255, 255, 0.3);
-  --nav-bg: rgba(12, 12, 14, 0.88);
-  --grid-dot: rgba(255, 255, 255, 0.055);
-  --noise-opacity: 0.06;
-  --bg-patch-1: rgba(255, 255, 255, 0.09);
-  --bg-patch-2: rgba(255, 255, 255, 0.05);
-  --bg-patch-3: rgba(0, 0, 0, 0.42);
-  --bg-hatch: rgba(255, 255, 255, 0.045);
-  --knob-bg: #141417;
-  --knob-cap: #1e1e22;
-  --knob-dot: #2e2e34;
+  --border: #26262c;
+  --border-strong: #3b3b44;
+  --wireframe: rgba(255, 255, 255, 0.17);
+  --wireframe-hover: rgba(255, 255, 255, 0.34);
+  --nav-bg: rgba(10, 10, 12, 0.86);
+  --grid-dot: rgba(255, 255, 255, 0.06);
+  --noise-opacity: 0.085;
+  --bg-patch-1: rgba(255, 255, 255, 0.14);
+  --bg-patch-2: rgba(255, 255, 255, 0.085);
+  --bg-patch-3: rgba(0, 0, 0, 0.52);
+  --bg-hatch: rgba(255, 255, 255, 0.075);
+  --knob-bg: #111114;
+  --knob-cap: radial-gradient(circle at 32% 28%, #2a2a30 0%, #17171b 68%, #101013 100%);
+  --knob-dot: #3a3a42;
   --heat-0: #1a1a1d;
   --heat-1: #3f3f46;
   --heat-2: #71717a;
@@ -37,25 +37,25 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f3f3f1;
-  --surface: #e8e8e5;
+  --bg: #efefec;
+  --surface: #e4e4e0;
   --ink: #111113;
   --text: #27272a;
   --muted: #68686e;
-  --border: #d4d4d0;
-  --border-strong: #bdbdb7;
-  --wireframe: rgba(17, 17, 19, 0.18);
-  --wireframe-hover: rgba(17, 17, 19, 0.34);
-  --nav-bg: rgba(243, 243, 241, 0.88);
-  --grid-dot: rgba(17, 17, 19, 0.06);
-  --noise-opacity: 0.045;
-  --bg-patch-1: rgba(17, 17, 19, 0.075);
-  --bg-patch-2: rgba(17, 17, 19, 0.04);
-  --bg-patch-3: rgba(255, 255, 255, 0.55);
-  --bg-hatch: rgba(17, 17, 19, 0.04);
-  --knob-bg: #f1f1ef;
-  --knob-cap: #ffffff;
-  --knob-dot: #d4d4d0;
+  --border: #cfcfc9;
+  --border-strong: #b6b6af;
+  --wireframe: rgba(17, 17, 19, 0.2);
+  --wireframe-hover: rgba(17, 17, 19, 0.36);
+  --nav-bg: rgba(239, 239, 236, 0.86);
+  --grid-dot: rgba(17, 17, 19, 0.065);
+  --noise-opacity: 0.065;
+  --bg-patch-1: rgba(17, 17, 19, 0.12);
+  --bg-patch-2: rgba(17, 17, 19, 0.068);
+  --bg-patch-3: rgba(255, 255, 255, 0.65);
+  --bg-hatch: rgba(17, 17, 19, 0.065);
+  --knob-bg: #e7e7e3;
+  --knob-cap: radial-gradient(circle at 32% 28%, #ffffff 0%, #ecece8 70%, #dcdcd6 100%);
+  --knob-dot: #b8b8b0;
   --heat-0: #ecece9;
   --heat-1: #d4d4d8;
   --heat-2: #a1a1aa;
@@ -124,17 +124,16 @@ a {
   text-decoration: none;
 }
 
-/* Monochrome geometric & wireframe print background */
+/* Monochrome geometric & hatched print background */
 .app {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
   background-color: var(--bg);
   background-image:
-    polygon(0 0),
-    linear-gradient(122deg, var(--bg-patch-1) 0%, var(--bg-patch-1) 36%, transparent 36.4%),
-    linear-gradient(244deg, var(--bg-patch-2) 0%, var(--bg-patch-2) 48%, transparent 48.4%),
-    linear-gradient(156deg, transparent 54%, var(--bg-patch-3) 54.4%, var(--bg-patch-3) 84%, transparent 84.4%),
+    linear-gradient(122deg, var(--bg-patch-1) 0%, var(--bg-patch-1) 38%, transparent 38.4%),
+    linear-gradient(242deg, var(--bg-patch-2) 0%, var(--bg-patch-2) 52%, transparent 52.4%),
+    linear-gradient(154deg, transparent 52%, var(--bg-patch-3) 52.4%, var(--bg-patch-3) 86%, transparent 86.4%),
     repeating-linear-gradient(
       90deg,
       var(--bg-hatch) 0px,
@@ -144,7 +143,6 @@ a {
     ),
     radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size:
-    100% 100%,
     100% 100%,
     100% 100%,
     100% 100%,
@@ -489,7 +487,7 @@ a {
   will-change: transform;
 }
 
-/* Pure Wireframe Blocks (no glass, no box fill) */
+/* Pure Wireframe Blocks */
 .hero-intro {
   min-height: 132px;
   display: flex;
@@ -1336,6 +1334,7 @@ a {
   content: "say hello";
 }
 
+/* Stylish Monochrome Knob Tracker */
 .knob-tracker {
   position: fixed;
   left: 34px;
@@ -1346,10 +1345,24 @@ a {
 
 .knob-dial-wrap {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   display: grid;
   place-items: center;
+}
+
+.knob-dial-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed var(--wireframe);
+  pointer-events: none;
+  transition: border-color 180ms ease;
+}
+
+.knob-tracker:hover .knob-dial-wrap::before {
+  border-color: var(--wireframe-hover);
 }
 
 .knob-arc {
@@ -1374,7 +1387,7 @@ a {
 
 .knob-dot.is-lit {
   background: var(--ink);
-  transform: scale(1.2);
+  transform: scale(1.28);
 }
 
 .knob-button {
@@ -1388,12 +1401,14 @@ a {
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .knob-button:hover {
   border-color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
 }
 
 .knob-button:active {
@@ -1405,8 +1420,9 @@ a {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--knob-cap);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1415,10 +1431,11 @@ a {
   top: 5px;
   left: 50%;
   width: 2.5px;
-  height: 12px;
+  height: 13px;
   transform: translateX(-50%);
   border-radius: 999px;
   background: var(--ink);
+  box-shadow: 0 0 6px rgba(245, 245, 245, 0.25);
 }
 
 .knob-tracker.is-vibrating .knob-button {
