@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUpRight, RefreshCw } from "lucide-react";
 import profilePhoto from "../assets/profile.jpg";
 import backPhoto from "../assets/profile-back.jpg";
-import { FloatingMotion } from "./FloatingMotion";
+import FloatingMotion from "./FloatingMotion";
 
 export default function Hero() {
   const [flipped, setFlipped] = useState(false);

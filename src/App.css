@@ -30,8 +30,9 @@
   --heat-2: #71717a;
   --heat-3: #a1a1aa;
   --heat-4: #f4f4f5;
-  --bee-blend: screen;
-  --bee-filter: contrast(1.06);
+  --motion-blend: screen;
+  --motion-filter: contrast(1.08);
+  --motion-radius: 10px;
   color-scheme: dark;
 }
 
@@ -59,8 +60,9 @@ html[data-theme="light"] {
   --heat-2: #a1a1aa;
   --heat-3: #52525b;
   --heat-4: #18181b;
-  --bee-blend: normal;
-  --bee-filter: contrast(1.05);
+  --motion-blend: normal;
+  --motion-filter: contrast(1.06);
+  --motion-radius: 10px;
   color-scheme: light;
 }
 
@@ -419,22 +421,25 @@ a {
   transform: translate3d(0, 0, 0);
 }
 
-/* Hero & Floating Animation Area */
+/* Hero & Motion Area */
 .hero {
   position: relative;
 }
 
 .hero-art {
   position: relative;
-  height: 260px;
+  height: 310px;
+  width: 100%;
   overflow: hidden;
+  border: 1px dashed var(--wireframe);
+  border-radius: 8px;
 }
 
 .art-top,
 .art-bottom {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 12px;
+  right: 12px;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -454,29 +459,28 @@ a {
   bottom: 10px;
 }
 
-.bee-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
+.hero-motion-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
   pointer-events: none;
-  overflow: visible;
+  overflow: hidden;
 }
 
-.bee-artwork {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: clamp(145px, 16vw, 195px);
-  height: auto;
-  border-radius: 8px;
+.hero-motion-video {
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: var(--motion-radius);
+  mix-blend-mode: var(--motion-blend);
+  filter: var(--motion-filter);
   display: block;
-  pointer-events: none;
-  user-select: none;
-  mix-blend-mode: var(--bee-blend);
-  filter: var(--bee-filter);
-  opacity: 0.92;
-  transform-origin: center center;
-  will-change: transform;
 }
 
 /* Pure Wireframe Hero Intro */
@@ -1634,11 +1638,16 @@ a {
   }
 
   .hero-art {
-    height: 190px;
+    height: 230px;
   }
 
-  .bee-artwork {
-    width: clamp(120px, 34vw, 155px);
+  .hero-motion-wrap {
+    padding: 20px 10px;
+  }
+
+  .hero-motion-video {
+    max-width: 100%;
+    max-height: 185px;
   }
 
   .art-top,
