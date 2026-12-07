@@ -30,9 +30,6 @@
   --heat-2: #71717a;
   --heat-3: #a1a1aa;
   --heat-4: #f4f4f5;
-  --motion-blend: screen;
-  --motion-filter: contrast(1.08);
-  --motion-radius: 10px;
   color-scheme: dark;
 }
 
@@ -60,9 +57,6 @@ html[data-theme="light"] {
   --heat-2: #a1a1aa;
   --heat-3: #52525b;
   --heat-4: #18181b;
-  --motion-blend: normal;
-  --motion-filter: contrast(1.06);
-  --motion-radius: 10px;
   color-scheme: light;
 }
 
@@ -421,7 +415,7 @@ a {
   transform: translate3d(0, 0, 0);
 }
 
-/* Hero & Motion Area */
+/* Hero & Transparent Motion Area */
 .hero {
   position: relative;
 }
@@ -431,15 +425,16 @@ a {
   height: 310px;
   width: 100%;
   overflow: hidden;
-  border: 1px dashed var(--wireframe);
-  border-radius: 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .art-top,
 .art-bottom {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 0;
+  right: 0;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -466,20 +461,22 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 16px 8px;
   pointer-events: none;
   overflow: hidden;
+  background: transparent;
 }
 
 .hero-motion-video {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   height: 100%;
-  max-height: 260px;
+  max-height: 270px;
   object-fit: contain;
-  border-radius: var(--motion-radius);
-  mix-blend-mode: var(--motion-blend);
-  filter: var(--motion-filter);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  mix-blend-mode: normal;
   display: block;
 }
 
@@ -1638,16 +1635,16 @@ a {
   }
 
   .hero-art {
-    height: 230px;
+    height: 235px;
   }
 
   .hero-motion-wrap {
-    padding: 20px 10px;
+    padding: 12px 4px;
   }
 
   .hero-motion-video {
     max-width: 100%;
-    max-height: 185px;
+    max-height: 195px;
   }
 
   .art-top,
