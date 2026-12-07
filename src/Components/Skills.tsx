@@ -1,18 +1,64 @@
-const SKILL_GROUPS = [
+import {
+  Atom,
+  Layers,
+  FileCode2,
+  Wind,
+  Code2,
+  Server,
+  Terminal,
+  Database,
+  GitBranch,
+  Container,
+  Zap,
+  Braces,
+  Sparkles,
+} from "lucide-react";
+import type { ReactNode } from "react";
+
+interface SkillItem {
+  label: string;
+  icon: ReactNode;
+}
+
+interface SkillGroup {
+  title: string;
+  direction: "left" | "right";
+  items: SkillItem[];
+}
+
+const SKILL_GROUPS: SkillGroup[] = [
   {
     title: "FRONTEND & UI",
-    direction: "left" as const,
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5 & CSS3"],
+    direction: "left",
+    items: [
+      { label: "React", icon: <Atom size={14} /> },
+      { label: "Next.js", icon: <Layers size={14} /> },
+      { label: "TypeScript", icon: <FileCode2 size={14} /> },
+      { label: "Tailwind CSS", icon: <Wind size={14} /> },
+      { label: "HTML5 & CSS3", icon: <Code2 size={14} /> },
+    ],
   },
   {
     title: "BACKEND & DATABASE",
-    direction: "right" as const,
-    items: ["Node.js", "Express.js", "PostgreSQL", "Prisma", "MongoDB"],
+    direction: "right",
+    items: [
+      { label: "Node.js", icon: <Server size={14} /> },
+      { label: "Express.js", icon: <Terminal size={14} /> },
+      { label: "PostgreSQL", icon: <Database size={14} /> },
+      { label: "Prisma", icon: <Braces size={14} /> },
+      { label: "MongoDB", icon: <Database size={14} /> },
+    ],
   },
   {
     title: "TOOLS & AUTOMATION",
-    direction: "left" as const,
-    items: ["Git & GitHub", "Docker", "Vite", "Python", "REST & AI APIs"],
+    direction: "left",
+    items: [
+      { label: "Git & GitHub", icon: <GitBranch size={14} /> },
+      { label: "Docker", icon: <Container size={14} /> },
+      { label: "Vite", icon: <Zap size={14} /> },
+      { label: "Python", icon: <Terminal size={14} /> },
+      { label: "REST & AI APIs", icon: <Sparkles size={14} /> },
+    ],
   },
 ];
 
@@ -29,13 +75,16 @@ export default function Skills() {
             <div key={group.title} className="skill-category">
               <h3>{group.title}</h3>
               <div className="skill-belt-viewport">
-                <div
-                  className={`skill-belt-track is-${group.direction}`}
-                >
+                <div className={`skill-belt-track is-${group.direction}`}>
                   {loopedItems.map((skill, index) => (
-                    <span key={`${group.title}-${skill}-${index}`} className="skill-banner-card">
-                      <span className="skill-banner-tag">BANNER</span>
-                      <span className="skill-banner-label">{skill}</span>
+                    <span
+                      key={`${group.title}-${skill.label}-${index}`}
+                      className="skill-banner-card"
+                    >
+                      <span className="skill-banner-logo" aria-hidden="true">
+                        {skill.icon}
+                      </span>
+                      <span className="skill-banner-label">{skill.label}</span>
                     </span>
                   ))}
                 </div>
