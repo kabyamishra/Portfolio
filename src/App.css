@@ -1,25 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Caveat:wght@400;500&display=swap');
 
 :root {
-  --font-main: "Anton", sans-serif;
-  --font-heading: "Anton", sans-serif;
+  --font-main: "Space Grotesk", sans-serif;
+  --font-heading: "Bangers", cursive, sans-serif;
   --font-logo: "Instrument Serif", serif;
   --font-quote: "Cormorant Garamond", serif;
   --font-hand: "Caveat", cursive;
   --bg: #08090a;
   --surface: #121316;
   --ink: #f5f5f5;
-  --text: #b8b8c0;
-  --muted: #7d7d86;
-  --border: #24262b;
-  --border-strong: #383b43;
-  --wireframe: rgba(255, 255, 255, 0.16);
-  --wireframe-hover: rgba(255, 255, 255, 0.36);
-  --wireframe-bracket: rgba(255, 255, 255, 0.34);
+  --text: #d6d6dc;
+  --muted: #9595a0;
+  --border: #26282f;
+  --border-strong: #3e414c;
+  --wireframe: rgba(255, 255, 255, 0.18);
+  --wireframe-hover: rgba(255, 255, 255, 0.4);
   --nav-bg: rgba(8, 9, 10, 0.88);
-  --dot-primary: rgba(255, 255, 255, 0.24);
-  --dot-secondary: rgba(255, 255, 255, 0.12);
+  --dot-primary: rgba(255, 255, 255, 0.25);
+  --dot-secondary: rgba(255, 255, 255, 0.13);
   --dot-vignette: radial-gradient(ellipse 56% 68% at 52% 48%, rgba(8, 9, 10, 0.88) 0%, rgba(8, 9, 10, 0.35) 65%, rgba(8, 9, 10, 0.08) 100%);
   --noise-opacity: 0.045;
   --knob-bg: #111114;
@@ -37,18 +36,17 @@
 
 html[data-theme="light"] {
   --bg: #f4f4f1;
-  --surface: #e9e9e5;
+  --surface: #e8e8e3;
   --ink: #111113;
-  --text: #3a3a40;
-  --muted: #76767e;
-  --border: #d4d4ce;
-  --border-strong: #b9b9b2;
-  --wireframe: rgba(17, 17, 19, 0.18);
-  --wireframe-hover: rgba(17, 17, 19, 0.38);
-  --wireframe-bracket: rgba(17, 17, 19, 0.36);
+  --text: #2c2c31;
+  --muted: #66666d;
+  --border: #d4d4cd;
+  --border-strong: #b5b5ac;
+  --wireframe: rgba(17, 17, 19, 0.2);
+  --wireframe-hover: rgba(17, 17, 19, 0.44);
   --nav-bg: rgba(244, 244, 241, 0.88);
   --dot-primary: rgba(17, 17, 19, 0.22);
-  --dot-secondary: rgba(17, 17, 19, 0.1);
+  --dot-secondary: rgba(17, 17, 19, 0.11);
   --dot-vignette: radial-gradient(ellipse 56% 68% at 52% 48%, rgba(244, 244, 241, 0.88) 0%, rgba(244, 244, 241, 0.35) 65%, rgba(244, 244, 241, 0.08) 100%);
   --noise-opacity: 0.035;
   --knob-bg: #e7e7e3;
@@ -88,9 +86,10 @@ body,
 body {
   overflow-x: clip;
   font-family: var(--font-main);
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.65;
   font-weight: 400;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.01em;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -110,8 +109,9 @@ h6 {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
+  line-height: 1.05;
 }
 
 button,
@@ -126,7 +126,7 @@ a {
   text-decoration: none;
 }
 
-/* Wave Dot-Matrix Background */
+/* Wave Dot-Matrix Topology Background */
 .app {
   min-height: 100vh;
   position: relative;
@@ -175,10 +175,10 @@ a {
   position: relative;
   pointer-events: auto;
   width: 100%;
-  max-width: 680px;
-  height: 58px;
+  max-width: 740px;
+  height: 60px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -202,7 +202,7 @@ a {
 }
 
 .navbar-logo-img {
-  height: 54px;
+  height: 56px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -217,7 +217,7 @@ a {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .theme-switch {
@@ -326,8 +326,8 @@ a {
 }
 
 .nav-social {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   display: grid;
   place-items: center;
@@ -345,8 +345,8 @@ a {
 
 .mobile-menu-btn {
   display: none;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px dashed transparent;
   border-radius: 6px;
@@ -365,7 +365,7 @@ a {
 
 .mobile-menu-btn .bar {
   display: block;
-  width: 17px;
+  width: 18px;
   height: 1.5px;
   background: var(--ink);
   transform-origin: center;
@@ -388,15 +388,15 @@ a {
   display: none;
 }
 
-/* Layout Container */
+/* Layout Container (Expanded) */
 .page-container {
   position: relative;
   z-index: 2;
-  width: min(100% - 40px, 680px);
-  max-width: 680px;
+  width: min(100% - 40px, 740px);
+  max-width: 740px;
   margin: 0 auto;
-  padding-top: 20px;
-  padding-bottom: 44px;
+  padding-top: 24px;
+  padding-bottom: 52px;
   overflow: visible;
 }
 
@@ -405,7 +405,7 @@ a {
 #projects,
 #contact,
 .github-section {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 88px;
 }
 
 [data-reveal] {
@@ -430,7 +430,7 @@ a {
 
 .hero-art {
   position: relative;
-  height: 260px;
+  height: 270px;
   overflow: hidden;
 }
 
@@ -443,10 +443,9 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-family: var(--font-main);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 1.4px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 2px;
   color: var(--muted);
   pointer-events: none;
 }
@@ -471,7 +470,7 @@ a {
   position: fixed;
   top: 0;
   left: 0;
-  width: clamp(145px, 16vw, 190px);
+  width: clamp(155px, 17vw, 205px);
   height: auto;
   display: block;
   pointer-events: none;
@@ -483,17 +482,17 @@ a {
   will-change: transform;
 }
 
-/* Pure Wireframe Hero Intro */
+/* Pure Wireframe Hero Intro (Expanded) */
 .hero-intro {
   position: relative;
-  min-height: 132px;
+  min-height: 144px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-top: 14px;
-  padding: 20px;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 24px;
   border: 1px dashed var(--wireframe);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   transition: border-color 180ms ease;
 }
@@ -504,8 +503,8 @@ a {
 
 .avatar {
   position: relative;
-  width: 96px;
-  height: 110px;
+  width: 104px;
+  height: 118px;
   flex-shrink: 0;
   display: block;
   overflow: visible;
@@ -549,7 +548,7 @@ a {
   flex-direction: column;
   width: 100%;
   height: 100%;
-  padding: 7px;
+  padding: 8px;
   background: #ebe5d8;
   overflow: hidden;
   backface-visibility: hidden;
@@ -587,11 +586,11 @@ a {
 }
 
 .avatar-stamp-label {
-  height: 17px;
+  height: 18px;
   width: 100%;
   flex-shrink: 0;
   display: grid;
-  grid-template-columns: 18px 1fr;
+  grid-template-columns: 20px 1fr;
   align-items: center;
   border: 1.5px solid #171717;
   background: #f5f1e8;
@@ -612,9 +611,8 @@ a {
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   line-height: 1;
   color: #171717;
 }
@@ -631,15 +629,14 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border: 1px dashed var(--wireframe-hover);
   border-radius: 999px;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-main);
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.8px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 1px;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
@@ -673,44 +670,37 @@ a {
 .hero-name {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .hero-name h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(30px, 4.2vw, 42px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 1.1px;
+  font-size: clamp(38px, 5.2vw, 50px);
+  letter-spacing: 1.8px;
   color: var(--ink);
 }
 
 .hero-text > p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
-  font-family: var(--font-main);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.45px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 11px;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .hero-tags span {
-  padding: 3px 10px;
+  padding: 4px 12px;
   border: 1px dashed var(--wireframe);
   border-radius: 4px;
   color: var(--text);
-  font-family: var(--font-main);
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0.7px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 1.1px;
   background: transparent;
   transition: border-color 150ms ease;
 }
@@ -720,8 +710,8 @@ a {
 }
 
 .hero-scroll {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 1px dashed var(--wireframe);
@@ -739,19 +729,16 @@ a {
 }
 
 .hero-status {
-  height: 40px;
-  margin-top: 12px;
-  padding: 0 14px;
+  height: 44px;
+  margin-top: 14px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-main);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.45px;
+  gap: 10px;
+  font-size: 14px;
   color: var(--muted);
   border: 1px dashed var(--wireframe);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   transition: border-color 180ms ease;
 }
@@ -761,8 +748,8 @@ a {
 }
 
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #22c55e;
 }
@@ -771,28 +758,27 @@ a {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-size: 17px;
+  letter-spacing: 1.1px;
 }
 
 .section-divider {
   display: none;
 }
 
-/* Wireframe Section Containers */
+/* Expanded Wireframe Section Containers */
 .content-section,
 .github-section,
 .contact-section,
 .profile-section {
   position: relative;
-  margin: 18px 0 0;
-  padding: 24px 22px;
+  margin: 22px 0 0;
+  padding: 28px 26px;
   border: 1px dashed var(--wireframe);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   overflow: visible;
   transition: border-color 180ms ease;
@@ -807,36 +793,32 @@ a {
 
 .content-section h2,
 .section-heading h2 {
-  font-size: clamp(24px, 3.2vw, 34px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 1px;
+  font-size: clamp(30px, 4vw, 40px);
+  letter-spacing: 1.5px;
 }
 
 .eyebrow {
   display: inline-block;
   margin-bottom: 6px;
   color: var(--muted);
-  font-family: var(--font-main);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 1.8px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 2px;
 }
 
 .section-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .section-heading > a {
   color: var(--text);
-  font-family: var(--font-main);
-  font-size: 12.5px;
-  font-weight: 400;
-  letter-spacing: 0.7px;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: 1.2px;
 }
 
 .section-heading > a:hover,
@@ -856,30 +838,27 @@ a {
 .profile-column {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 2px 18px 2px 0;
+  gap: 12px;
+  padding: 4px 22px 4px 0;
 }
 
 .profile-column + .profile-column {
-  padding-left: 18px;
+  padding-left: 22px;
   border-left: 1px dashed var(--wireframe);
 }
 
 .info-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-main);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.45px;
+  gap: 12px;
+  font-size: 14.5px;
   color: var(--text);
 }
 
 .info-row svg {
-  width: 28px;
-  height: 28px;
-  padding: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
   flex-shrink: 0;
   color: var(--ink);
   border: 1px dashed var(--wireframe);
@@ -892,17 +871,13 @@ a {
 }
 
 .about-content {
-  max-width: 640px;
+  max-width: 680px;
 }
 
 .about-content p {
-  margin: 0 0 12px;
-  font-family: var(--font-main);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.45px;
+  margin: 0 0 14px;
+  font-size: 15px;
   line-height: 1.75;
-  color: var(--text);
 }
 
 .about-content p:last-of-type {
@@ -912,20 +887,19 @@ a {
 .about-content strong {
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 14px;
-  letter-spacing: 0.7px;
-  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.9px;
+  font-weight: 400;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 10px;
   font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-size: 18px;
+  letter-spacing: 1.1px;
   color: var(--ink);
 }
 
@@ -934,10 +908,9 @@ a {
   justify-content: space-between;
   margin-bottom: 8px;
   color: var(--muted);
-  font-family: var(--font-main);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 1px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 1.3px;
 }
 
 .heatmap {
@@ -945,7 +918,7 @@ a {
   grid-auto-flow: column;
   grid-template-rows: repeat(7, 1fr);
   grid-template-columns: repeat(52, minmax(0, 1fr));
-  gap: 3px;
+  gap: 3.5px;
   overflow: hidden;
 }
 
@@ -980,74 +953,68 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 12px;
+  margin-top: 14px;
   color: var(--muted);
-  font-family: var(--font-main);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.4px;
+  font-size: 13px;
 }
 
 .heat-legend {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .heat-legend .heat-cell {
-  width: 9px;
+  width: 10px;
 }
 
 .skills-categories {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 18px;
+  gap: 20px;
+  margin-top: 20px;
 }
 
 .skill-category h3 {
-  margin-bottom: 10px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.9px;
+  margin-bottom: 12px;
+  font-size: 21px;
+  letter-spacing: 1.3px;
   color: var(--muted);
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .skill-tag {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
+  gap: 8px;
+  padding: 6px 13px;
   border: 1px dashed var(--wireframe);
-  border-radius: 5px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--text);
-  font-family: var(--font-main);
-  font-size: 12.5px;
-  font-weight: 400;
-  letter-spacing: 0.6px;
-  transition: border-color 150ms ease, color 150ms ease;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 1.1px;
+  transition: border-color 150ms ease;
 }
 
 .skill-tag:hover {
   border-color: var(--wireframe-hover);
-  color: var(--ink);
 }
 
 .skill-tag-icon {
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .projects-section > h2 {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .projects-list {
@@ -1059,11 +1026,11 @@ a {
 
 .project-card {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
   width: 100%;
   min-width: 0;
-  padding: 18px 0;
+  padding: 20px 0;
   border-bottom: 1px dashed var(--wireframe);
 }
 
@@ -1073,16 +1040,15 @@ a {
 }
 
 .project-number {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px dashed var(--wireframe);
-  border-radius: 5px;
+  border-radius: 6px;
   font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 18px;
   color: var(--ink);
   background: transparent;
 }
@@ -1093,18 +1059,14 @@ a {
 
 .project-details h3 {
   margin-bottom: 6px;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.9px;
+  font-size: 25px;
+  letter-spacing: 1.2px;
 }
 
 .project-details p {
-  max-width: 580px;
-  margin: 0 0 12px;
-  font-family: var(--font-main);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.45px;
+  max-width: 620px;
+  margin: 0 0 14px;
+  font-size: 14.5px;
   line-height: 1.65;
   color: var(--muted);
 }
@@ -1112,19 +1074,18 @@ a {
 .project-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 7px;
+  margin-bottom: 14px;
 }
 
 .project-tech span {
-  padding: 3px 9px;
+  padding: 4px 11px;
   border: 1px dashed var(--wireframe);
   border-radius: 4px;
   color: var(--text);
-  font-family: var(--font-main);
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0.6px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0.9px;
   background: transparent;
 }
 
@@ -1132,41 +1093,35 @@ a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
 }
 
 .project-actions a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-size: 17px;
+  letter-spacing: 1.1px;
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   align-items: center;
-  gap: clamp(24px, 5vw, 56px);
+  gap: clamp(28px, 5.5vw, 64px);
 }
 
 .contact-info h2 {
-  font-size: clamp(28px, 3.8vw, 38px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 1px;
+  font-size: clamp(34px, 4.4vw, 48px);
+  letter-spacing: 1.4px;
 }
 
 .contact-info > p {
-  max-width: 390px;
-  margin: 10px 0 0;
-  font-family: var(--font-main);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.45px;
+  max-width: 420px;
+  margin: 12px 0 0;
+  font-size: 14.5px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -1179,9 +1134,9 @@ a {
 .contact-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  padding: 12px 0;
+  padding: 14px 0;
   border-bottom: 1px dashed var(--wireframe);
   color: var(--ink);
 }
@@ -1203,17 +1158,13 @@ a {
 
 .contact-row-title {
   font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-size: 22px;
+  letter-spacing: 1.1px;
   color: var(--ink);
 }
 
 .contact-row-sub {
-  font-family: var(--font-main);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.4px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1234,14 +1185,14 @@ a {
 }
 
 .quote-block {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
 }
 
 .quote-text {
-  max-width: 640px;
+  max-width: 680px;
   font-family: var(--font-quote);
   font-style: italic;
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.01em;
@@ -1263,11 +1214,11 @@ a {
 }
 
 .quote-author {
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--font-quote);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.8px;
   color: var(--muted);
   opacity: 0;
   transform: translateY(6px);
@@ -1289,21 +1240,19 @@ a {
 .footer {
   position: relative;
   z-index: 2;
-  padding: 20px 0 8px;
+  padding: 24px 0 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .footer-copy {
   margin: 0;
-  font-family: var(--font-main);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 13.5px;
   color: var(--muted);
-  letter-spacing: 0.4px;
+  letter-spacing: 0.2px;
 }
 
 .footer-heart {
@@ -1313,17 +1262,14 @@ a {
 .footer-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .footer-top-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-family: var(--font-main);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.4px;
+  gap: 5px;
+  font-size: 13.5px;
   color: var(--muted);
   transition: color 150ms ease;
 }
@@ -1340,10 +1286,10 @@ a {
 .github-section::before {
   position: absolute;
   top: 24px;
-  right: -124px;
+  right: -128px;
   z-index: 20;
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 400;
   line-height: 1;
   color: var(--ink);
@@ -1360,10 +1306,10 @@ a {
   content: "";
   position: absolute;
   top: 42px;
-  right: -82px;
+  right: -84px;
   z-index: 20;
-  width: 36px;
-  height: 24px;
+  width: 38px;
+  height: 25px;
   pointer-events: none;
   background-color: var(--ink);
   transform: scaleX(-1) rotate(-14deg);
@@ -1402,8 +1348,8 @@ a {
 
 .knob-dial-wrap {
   position: relative;
-  width: 68px;
-  height: 68px;
+  width: 70px;
+  height: 70px;
   display: grid;
   place-items: center;
 }
@@ -1449,8 +1395,8 @@ a {
 
 .knob-button {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: 66px;
+  height: 66px;
   padding: 5px;
   border: 1px dashed var(--wireframe-hover);
   border-radius: 50%;
@@ -1489,7 +1435,7 @@ a {
   top: 5px;
   left: 50%;
   width: 2.5px;
-  height: 13px;
+  height: 14px;
   transform: translateX(-50%);
   border-radius: 999px;
   background: var(--ink);
@@ -1530,15 +1476,14 @@ a {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border: 1px dashed var(--wireframe-hover);
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-family: var(--font-main);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.7px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 1.1px;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -1558,7 +1503,7 @@ a {
   color: var(--bg);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1240px) {
   .knob-tracker {
     display: none;
   }
@@ -1591,17 +1536,17 @@ a {
 
 @media (max-width: 760px) {
   .page-container {
-    width: calc(100% - 32px);
+    width: calc(100% - 28px);
   }
 
   .navbar {
     top: 10px;
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   .nav-inner {
     height: 62px;
-    padding: 0 12px;
+    padding: 0 14px;
   }
 
   .navbar-logo-img {
@@ -1622,8 +1567,8 @@ a {
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
-    width: 190px;
-    padding: 8px;
+    width: 200px;
+    padding: 10px;
     border: 1px dashed var(--wireframe-hover);
     border-radius: 10px;
     background: var(--surface);
@@ -1647,12 +1592,11 @@ a {
   }
 
   .mobile-dropdown-links a {
-    padding: 8px 10px;
+    padding: 9px 12px;
     border-radius: 6px;
     font-family: var(--font-heading);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.9px;
+    font-size: 19px;
+    letter-spacing: 1.3px;
     color: var(--ink);
   }
 
@@ -1677,16 +1621,15 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    padding: 7px;
+    gap: 6px;
+    padding: 8px;
     border: 1px dashed var(--wireframe);
     border-radius: 6px;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-main);
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.6px;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    letter-spacing: 1.1px;
   }
 
   .hero-art {
@@ -1699,27 +1642,27 @@ a {
 
   .art-top,
   .art-bottom {
-    font-size: 10.5px;
-    letter-spacing: 1px;
+    font-size: 13px;
+    letter-spacing: 1.4px;
   }
 
   .hero-intro {
-    gap: 14px;
-    padding: 16px;
+    gap: 16px;
+    padding: 18px;
   }
 
   .avatar {
-    width: 78px;
-    height: 90px;
+    width: 84px;
+    height: 96px;
   }
 
   .avatar-face {
-    padding: 5px;
+    padding: 6px;
   }
 
   .avatar-stamp-label {
-    height: 15px;
-    grid-template-columns: 15px 1fr;
+    height: 16px;
+    grid-template-columns: 16px 1fr;
   }
 
   .stamp-mark {
@@ -1727,18 +1670,18 @@ a {
   }
 
   .stamp-title {
-    font-size: 9px;
-    letter-spacing: 0.9px;
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
   .avatar-flip-badge {
     bottom: -16px;
-    font-size: 8.5px;
-    padding: 1px 6px;
+    font-size: 10px;
+    padding: 2px 7px;
   }
 
   .hero-name h1 {
-    font-size: 28px;
+    font-size: 34px;
   }
 
   .hero-scroll {
@@ -1748,7 +1691,7 @@ a {
   .profile-grid,
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .profile-column {
@@ -1757,7 +1700,7 @@ a {
 
   .profile-column + .profile-column {
     padding-left: 0;
-    padding-top: 14px;
+    padding-top: 16px;
     border-left: 0;
     border-top: 1px dashed var(--wireframe);
   }
@@ -1766,16 +1709,16 @@ a {
   .github-section,
   .contact-section,
   .profile-section {
-    padding: 20px 16px;
+    padding: 22px 18px;
   }
 
   .heatmap {
-    gap: 2px;
+    gap: 2.5px;
   }
 
   .month-labels,
   .heatmap-footer {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .heatmap-footer {
@@ -1784,27 +1727,27 @@ a {
   }
 
   .project-card {
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .project-number {
-    width: 26px;
-    height: 26px;
-    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
   }
 
   .project-details h3 {
-    font-size: 18px;
+    font-size: 22px;
   }
 
   .contact-info h2 {
-    font-size: 28px;
+    font-size: 34px;
   }
 
   .quote-text {
-    font-size: 1.05rem;
-    line-height: 1.45;
+    font-size: 1.15rem;
+    line-height: 1.5;
   }
 }
 
