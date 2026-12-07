@@ -153,33 +153,36 @@ a {
   pointer-events: auto;
   width: 100%;
   max-width: 680px;
-  height: 58px;
+  height: 64px;
   margin: 0 auto;
   padding: 0 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--nav-bg);
   border: 1px solid var(--border);
   border-bottom: 1.5px solid var(--border-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  overflow: visible;
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
+  overflow: visible;
 }
 
 .logo-wrap {
   display: inline-flex;
   align-items: center;
+  overflow: visible;
 }
 
 .navbar-logo-img {
-  height: 54px;
+  height: 68px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -194,7 +197,7 @@ html[data-theme="light"] .navbar-logo-img {
 }
 
 .logo:hover .navbar-logo-img {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 .nav-actions {
@@ -389,7 +392,7 @@ html[data-theme="light"] .navbar-logo-img {
 #projects,
 #contact,
 .github-section {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 90px;
 }
 
 [data-reveal] {
@@ -1513,12 +1516,12 @@ html[data-theme="light"] .profile-section {
   }
 
   .nav-inner {
-    height: 56px;
+    height: 60px;
     padding: 0 12px;
   }
 
   .navbar-logo-img {
-    height: 44px;
+    height: 52px;
   }
 
   .nav-social {
