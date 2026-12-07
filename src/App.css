@@ -153,7 +153,7 @@ a {
   pointer-events: auto;
   width: 100%;
   max-width: 680px;
-  height: 70px;
+  height: 58px;
   margin: 0 auto;
   padding: 0 16px;
   display: flex;
@@ -182,22 +182,16 @@ a {
 }
 
 .navbar-logo-img {
-  height: 84px;
+  height: 54px;
   width: auto;
   display: block;
   object-fit: contain;
   flex-shrink: 0;
-  mix-blend-mode: lighten;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
-}
-
-html[data-theme="light"] .navbar-logo-img {
-  filter: invert(1) contrast(1.1);
-  mix-blend-mode: multiply;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .logo:hover .navbar-logo-img {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .nav-actions {
@@ -392,7 +386,7 @@ html[data-theme="light"] .navbar-logo-img {
 #projects,
 #contact,
 .github-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 84px;
 }
 
 [data-reveal] {
