@@ -33,7 +33,7 @@ function App() {
 
     const nextTheme = theme === "dark" ? "light" : "dark";
     setWipeActive(true);
-    window.setTimeout(() => setWipeActive(false), 780);
+    window.setTimeout(() => setWipeActive(false),1000);
 
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => void;
