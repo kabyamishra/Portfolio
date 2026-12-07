@@ -10,12 +10,14 @@ import Contact from "./Components/Contact";
 import SectionTracker from "./Components/SectionTracker";
 import Footer from "./Components/Footer";
 import ScrollReveal from "./Components/ScrollAnimation";
+import SakuraCorner from "./Components/SakuraCorner";
 import "./App.css";
 
 function App() {
   return (
     <div className="app" id="home">
       <ScrollReveal />
+      <SakuraCorner />
       <Navbar />
       <SectionTracker />
 
