@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Navbar from "./Components/Navbar";
 import Hero from "./Components/Hero";
 import Profile from "./Components/Profile";
@@ -17,16 +17,23 @@ import "./App.css";
 
 function App() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [isSwitching, setIsSwitching] = useState(false);
+  const [wipeActive, setWipeActive] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
-  const handleToggleTheme = () => {
+  const handleToggleTheme = (e: MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    document.documentElement.style.setProperty("--wipe-x", `${x}px`);
+    document.documentElement.style.setProperty("--wipe-y", `${y}px`);
+
     const nextTheme = theme === "dark" ? "light" : "dark";
-    setIsSwitching(true);
-    window.setTimeout(() => setIsSwitching(false), 380);
+    setWipeActive(true);
+    window.setTimeout(() => setWipeActive(false), 550);
 
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => void;
@@ -43,7 +50,7 @@ function App() {
   };
 
   return (
-    <div className={`app ${isSwitching ? "is-theme-switching" : ""}`} id="home">
+    <div className={`app ${wipeActive ? "is-theme-wiping" : ""}`} id="home">
       <ScrollReveal />
       <SakuraCorner />
       <Navbar

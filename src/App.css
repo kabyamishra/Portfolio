@@ -20,6 +20,8 @@
   --heat-3: #a1a1aa;
   --heat-4: #f4f4f5;
   --sakura-blend: lighten;
+  --wipe-x: 50vw;
+  --wipe-y: 28px;
   color-scheme: dark;
 }
 
@@ -103,55 +105,53 @@ a {
   text-decoration: none;
 }
 
-/* Theme In/Out Transition Animation */
+/* Button-Origin Circular Theme Wipe (In / Out) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 360ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-old(root) {
-  animation-name: theme-fade-out;
+  z-index: 1;
 }
 
 ::view-transition-new(root) {
-  animation-name: theme-fade-in;
+  z-index: 2;
+  animation: wipe-circle-expand 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes theme-fade-out {
+@keyframes wipe-circle-expand {
   from {
-    opacity: 1;
-    transform: scale(1);
+    clip-path: circle(0px at var(--wipe-x) var(--wipe-y));
   }
   to {
-    opacity: 0;
-    transform: scale(0.992);
+    clip-path: circle(165vmax at var(--wipe-x) var(--wipe-y));
   }
 }
 
-@keyframes theme-fade-in {
-  from {
-    opacity: 0;
-    transform: scale(1.008);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.app.is-theme-wiping::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--bg);
+  animation: wipe-circle-overlay 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.app.is-theme-switching {
-  animation: theme-pulse-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes theme-pulse-in {
+@keyframes wipe-circle-overlay {
   0% {
-    opacity: 0.72;
-    transform: scale(1.006);
+    opacity: 0.35;
+    clip-path: circle(12px at var(--wipe-x) var(--wipe-y));
+  }
+  65% {
+    opacity: 0.2;
+    clip-path: circle(110vmax at var(--wipe-x) var(--wipe-y));
   }
   100% {
-    opacity: 1;
-    transform: scale(1);
+    opacity: 0;
+    clip-path: circle(165vmax at var(--wipe-x) var(--wipe-y));
   }
 }
 
@@ -276,7 +276,7 @@ a {
   }
 }
 
-/* Clean Navbar */
+/* Clean Navbar with GitHub, LinkedIn & Theme Button */
 .navbar {
   position: sticky;
   top: 12px;
@@ -333,7 +333,7 @@ a {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .theme-icon-btn {
@@ -354,22 +354,27 @@ a {
 .theme-icon-btn:hover {
   background: var(--surface);
   border-color: var(--border-strong);
-  transform: rotate(12deg);
+  transform: scale(1.05);
 }
 
-.nav-link-item {
-  padding: 6px 10px;
-  border-radius: 7px;
-  font-family: var(--font-main);
-  font-size: 12.5px;
-  font-weight: 500;
+.nav-social {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
   color: var(--text);
-  transition: color 160ms ease, background 160ms ease;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.nav-link-item:hover {
-  color: var(--ink);
+.nav-social:hover {
   background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .mobile-menu-btn {
@@ -804,7 +809,7 @@ a {
   display: none;
 }
 
-/* Straight-Line Section Dividers (No Handwritten Annotations) */
+/* Straight-Line Section Dividers */
 .content-section,
 .github-section,
 .contact-section,
@@ -1000,50 +1005,105 @@ a {
   width: 9px;
 }
 
+/* Skills Conveyor / Ad-Banner Belt Animation */
 .skills-categories {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   margin-top: 18px;
 }
 
 .skill-category h3 {
   margin-bottom: 10px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+.skill-belt-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 
-.skill-tag {
+.skill-belt-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  will-change: transform;
+}
+
+.skill-belt-track.is-left {
+  animation: belt-roll-left 18s linear infinite;
+}
+
+.skill-belt-track.is-right {
+  animation: belt-roll-right 20s linear infinite;
+}
+
+.skill-belt-viewport:hover .skill-belt-track {
+  animation-play-state: paused;
+}
+
+@keyframes belt-roll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes belt-roll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skill-banner-card {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
+  gap: 8px;
+  padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 5px;
-  background: transparent;
+  border-left: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.skill-banner-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.skill-banner-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.skill-banner-label {
   font-family: var(--font-main);
   font-size: 12.5px;
-  font-weight: 400;
-  transition: border-color 150ms ease;
-}
-
-.skill-tag:hover {
-  border-color: var(--border-strong);
-}
-
-.skill-tag-icon {
-  flex-shrink: 0;
-  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .projects-section > h2 {
@@ -1330,7 +1390,7 @@ a {
     height: 50px;
   }
 
-  .nav-link-item {
+  .nav-social {
     display: none;
   }
 

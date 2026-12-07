@@ -1,94 +1,49 @@
-
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaReact,
-  FaPython,
-  FaJava,
-  FaNodeJs,
-  FaGitAlt,
-  FaGithub,
-  FaDocker,
-} from "react-icons/fa6";
-
-import {
-  SiTypescript,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiExpress,
-  SiMongodb,
-  SiPostgresql,
-  SiVite,
-} from "react-icons/si";
-
-const categories = [
+const SKILL_GROUPS = [
   {
-    title: "Programming Languages",
-    skills: [
-      { name: "JavaScript", icon: FaJs, color: "#F7DF1E" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-      { name: "Python", icon: FaPython, color: "#3776AB" },
-      { name: "Java", icon: FaJava, color: "#ED8B00" },
-    ],
+    title: "FRONTEND & UI",
+    direction: "left" as const,
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5 & CSS3"],
   },
   {
-    title: "Frontend Development",
-    skills: [
-      { name: "HTML5", icon: FaHtml5, color: "#E34F26" },
-      { name: "CSS3", icon: FaCss3Alt, color: "#1572B6" },
-      { name: "React", icon: FaReact, color: "#61DAFB" },
-      { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
-    ],
+    title: "BACKEND & DATABASE",
+    direction: "right" as const,
+    items: ["Node.js", "Express.js", "PostgreSQL", "Prisma", "MongoDB"],
   },
   {
-    title: "Backend & Database",
-    skills: [
-      { name: "Node.js", icon: FaNodeJs, color: "#5FA04E" },
-      { name: "Express.js", icon: SiExpress, color: "#FFFFFF" },
-      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
-    ],
-  },
-  {
-    title: "Tools & Platforms",
-    skills: [
-      { name: "Git", icon: FaGitAlt, color: "#F05032" },
-      { name: "GitHub", icon: FaGithub, color: "#FFFFFF" },
-      { name: "Docker", icon: FaDocker, color: "#2496ED" },
-      { name: "Vite", icon: SiVite, color: "#BD34FE" },
-    ],
+    title: "TOOLS & AUTOMATION",
+    direction: "left" as const,
+    items: ["Git & GitHub", "Docker", "Vite", "Python", "REST & AI APIs"],
   },
 ];
 
 export default function Skills() {
   return (
-    <section className="content-section skills-section" id="skills">
-
-      <span className="eyebrow">04 / MY TOOLKIT</span>
-      <h2>Technologies I use</h2>
+    <section id="skills" className="content-section" data-reveal="shown">
+      <span className="eyebrow">TOOLKIT</span>
+      <h2>SKILLS</h2>
 
       <div className="skills-categories">
-        {categories.map((category) => (
-          <div className="skill-category" key={category.title}>
-            <h3>{category.title}</h3>
-
-            <div className="skill-list">
-              {category.skills.map(({ name, icon: Icon, color }) => (
-                <div className="skill-tag" key={name}>
-                  <Icon
-                    className="skill-tag-icon"
-                    style={{ color }}
-                  />
-                  <span>{name}</span>
+        {SKILL_GROUPS.map((group) => {
+          const loopedItems = [...group.items, ...group.items];
+          return (
+            <div key={group.title} className="skill-category">
+              <h3>{group.title}</h3>
+              <div className="skill-belt-viewport">
+                <div
+                  className={`skill-belt-track is-${group.direction}`}
+                >
+                  {loopedItems.map((skill, index) => (
+                    <span key={`${group.title}-${skill}-${index}`} className="skill-banner-card">
+                      <span className="skill-banner-tag">BANNER</span>
+                      <span className="skill-banner-label">{skill}</span>
+                    </span>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-
     </section>
   );
 }
