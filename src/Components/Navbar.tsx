@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import nmLogo from "../assets/nm-logo.png"; // adjust extension (.png or .jpg) if needed
+import kmLogo from "../assets/km-logo.png";
 
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
@@ -12,13 +12,11 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [pupil, setPupil] = useState({ x: 0, y: 0 });
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     const saved = localStorage.getItem("theme");
     return saved === "light" ? "light" : "dark";
   });
 
-  const creatureRef = useRef<SVGSVGElement | null>(null);
   const githubUrl = "https://github.com/kabyamishra";
   const linkedinUrl = "https://www.linkedin.com/in/kabya-mishra-634016382/";
 
@@ -27,27 +25,6 @@ export default function Navbar() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      const el = creatureRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const angle = Math.atan2(dy, dx);
-      const dist = Math.min(2.6, Math.hypot(dx, dy) / 36);
-      setPupil({
-        x: Math.cos(angle) * dist,
-        y: Math.sin(angle) * dist,
-      });
-    };
-
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
@@ -55,58 +32,12 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-inner">
-        <a href="#home" className="logo" aria-label="Naman Mishra">
+        <a href="#home" className="logo" aria-label="Kabya Mishra">
           <span className="logo-wrap">
-            <img src={nmLogo} alt="NM Logo" className="navbar-logo-img" />
-            <svg
-              ref={creatureRef}
-              className="logo-creature"
-              viewBox="0 0 80 68"
-              fill="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="catGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#ef1830" />
-                  <stop offset="100%" stopColor="#ff4d6d" />
-                </linearGradient>
-                <linearGradient id="pupilGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#d90429" />
-                  <stop offset="100%" stopColor="#ff4d6d" />
-                </linearGradient>
-              </defs>
-
-              <path
-                d="M17 30 L18 11 C18 7 22 6 25 9 L36 22 C40 21 44 21 48 22 L59 13 C62 11 66 13 65 17 L63 32 C67 36 68 42 66 48 C63 56 54 60 41 60 C27 60 17 55 14 46 C12 40 13 34 17 30 Z"
-                fill="url(#catGrad)"
-              />
-
-              <circle cx="17.5" cy="18.5" r="2.2" fill="var(--nav-bg)" />
-              <circle cx="17.2" cy="23.2" r="2" fill="var(--nav-bg)" />
-
-              <circle cx="30" cy="43" r="10.5" fill="#ffffff" />
-              <circle cx="52" cy="43" r="10.5" fill="#ffffff" />
-
-              <ellipse
-                cx={30 + pupil.x}
-                cy={43 + pupil.y}
-                rx="3.8"
-                ry="6"
-                fill="url(#pupilGrad)"
-              />
-              <ellipse
-                cx={52 + pupil.x}
-                cy={43 + pupil.y}
-                rx="3.8"
-                ry="6"
-                fill="url(#pupilGrad)"
-              />
-
-              <line x1="7" y1="45" x2="12" y2="44" stroke="#f01e3c" strokeWidth="3.2" strokeLinecap="round" />
-              <line x1="5" y1="53" x2="12" y2="49" stroke="#f01e3c" strokeWidth="3.2" strokeLinecap="round" />
-              <line x1="68" y1="44" x2="73" y2="46" stroke="#f01e3c" strokeWidth="3.2" strokeLinecap="round" />
-              <line x1="67" y1="50" x2="74" y2="54" stroke="#f01e3c" strokeWidth="3.2" strokeLinecap="round" />
-            </svg>
+            <span className="logo-red-tag" aria-hidden="true">
+              KM
+            </span>
+            <img src={kmLogo} alt="KM Logo" className="navbar-logo-img" />
           </span>
         </a>
 
