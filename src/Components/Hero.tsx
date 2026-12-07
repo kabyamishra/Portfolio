@@ -43,7 +43,7 @@ export default function Hero() {
                 <img src={backPhoto} alt="Alternate profile picture" />
                 <span className="avatar-stamp-label">
                   <span className="stamp-mark">✦</span>
-                  <span className="stamp-title">NAMAN</span>
+                  <span className="stamp-title">KABYA</span>
                 </span>
               </span>
             </span>
@@ -57,7 +57,7 @@ export default function Hero() {
 
         <div className="hero-text">
           <div className="hero-name">
-            <h1>Naman Mishra</h1>
+            <h1>Kabya Mishra</h1>
           </div>
 
           <p>Building things with code. Exploring what's possible.</p>

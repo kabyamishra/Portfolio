@@ -12,7 +12,7 @@ export default function About() {
 
       <div className="about-content">
         <p>
-          Hey! I'm <strong>Naman</strong>, a developer interested in
+          Hey! I'm <strong>Kabya</strong>, a developer interested in
           building useful products and exploring modern technology.
         </p>
 
