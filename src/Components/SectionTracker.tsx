@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 
 const INDEX_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "about", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "hackathons", label: "Hackathons" },
+  { id: "profile", label: "Profile" },
+  { id: "about", label: "About" },
   { id: "activity", label: "Activity" },
-  { id: "open-source", label: "Open Source" },
   { id: "skills", label: "Skills" },
-  { id: "blogs", label: "Blogs" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+  { id: "quotes", label: "Quotes" },
 ];
 
 export default function SectionTracker() {
@@ -36,12 +36,12 @@ export default function SectionTracker() {
 
   const handleNavigate = (id: string) => {
     setActiveId(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    } else if (id === "home") {
+    if (id === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
+    const target = document.getElementById(id);
+    target?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
