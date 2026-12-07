@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUpRight, RefreshCw } from "lucide-react";
 import profilePhoto from "../assets/profile.jpg";
 import backPhoto from "../assets/profile-back.jpg";
-import GeometryArt from "./GeometryArt";
+import { FloatingMotion } from "./FloatingMotion";
 
 export default function Hero() {
   const [flipped, setFlipped] = useState(false);
@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-art">
-        <GeometryArt />
+        <FloatingMotion />
 
         <div className="art-top">
           <span>PERSONAL PORTFOLIO</span>

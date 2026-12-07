@@ -31,7 +31,7 @@
   --heat-3: #a1a1aa;
   --heat-4: #f4f4f5;
   --bee-blend: screen;
-  --bee-filter: invert(1) grayscale(1) contrast(1.1);
+  --bee-filter: contrast(1.06);
   color-scheme: dark;
 }
 
@@ -59,8 +59,8 @@ html[data-theme="light"] {
   --heat-2: #a1a1aa;
   --heat-3: #52525b;
   --heat-4: #18181b;
-  --bee-blend: multiply;
-  --bee-filter: grayscale(1) contrast(1.08);
+  --bee-blend: normal;
+  --bee-filter: contrast(1.05);
   color-scheme: light;
 }
 
@@ -419,7 +419,7 @@ a {
   transform: translate3d(0, 0, 0);
 }
 
-/* Hero & Bee Area */
+/* Hero & Floating Animation Area */
 .hero {
   position: relative;
 }
@@ -466,14 +466,15 @@ a {
   position: fixed;
   top: 0;
   left: 0;
-  width: clamp(145px, 16vw, 190px);
+  width: clamp(145px, 16vw, 195px);
   height: auto;
+  border-radius: 8px;
   display: block;
   pointer-events: none;
   user-select: none;
   mix-blend-mode: var(--bee-blend);
   filter: var(--bee-filter);
-  opacity: 0.88;
+  opacity: 0.92;
   transform-origin: center center;
   will-change: transform;
 }
