@@ -7,22 +7,21 @@
   --font-logo: "Instrument Serif", serif;
   --font-quote: "Cormorant Garamond", serif;
   --font-hand: "Caveat", cursive;
-  --bg: #0a0a0c;
-  --surface: #131316;
+  --bg: #08090a;
+  --surface: #121316;
   --ink: #f5f5f5;
   --text: #d4d4d8;
   --muted: #9a9aa0;
-  --border: #26262c;
-  --border-strong: #3b3b44;
-  --wireframe: rgba(255, 255, 255, 0.17);
-  --wireframe-hover: rgba(255, 255, 255, 0.34);
-  --nav-bg: rgba(10, 10, 12, 0.86);
-  --grid-dot: rgba(255, 255, 255, 0.06);
-  --noise-opacity: 0.085;
-  --bg-patch-1: rgba(255, 255, 255, 0.14);
-  --bg-patch-2: rgba(255, 255, 255, 0.085);
-  --bg-patch-3: rgba(0, 0, 0, 0.52);
-  --bg-hatch: rgba(255, 255, 255, 0.075);
+  --border: #24262b;
+  --border-strong: #383b43;
+  --wireframe: rgba(255, 255, 255, 0.16);
+  --wireframe-hover: rgba(255, 255, 255, 0.36);
+  --wireframe-bracket: rgba(255, 255, 255, 0.34);
+  --nav-bg: rgba(8, 9, 10, 0.88);
+  --dot-primary: rgba(255, 255, 255, 0.24);
+  --dot-secondary: rgba(255, 255, 255, 0.12);
+  --dot-vignette: radial-gradient(ellipse 56% 68% at 52% 48%, rgba(8, 9, 10, 0.88) 0%, rgba(8, 9, 10, 0.35) 65%, rgba(8, 9, 10, 0.08) 100%);
+  --noise-opacity: 0.045;
   --knob-bg: #111114;
   --knob-cap: radial-gradient(circle at 32% 28%, #2a2a30 0%, #17171b 68%, #101013 100%);
   --knob-dot: #3a3a42;
@@ -37,22 +36,21 @@
 }
 
 html[data-theme="light"] {
-  --bg: #efefec;
-  --surface: #e4e4e0;
+  --bg: #f4f4f1;
+  --surface: #e9e9e5;
   --ink: #111113;
   --text: #27272a;
   --muted: #68686e;
-  --border: #cfcfc9;
-  --border-strong: #b6b6af;
-  --wireframe: rgba(17, 17, 19, 0.2);
-  --wireframe-hover: rgba(17, 17, 19, 0.36);
-  --nav-bg: rgba(239, 239, 236, 0.86);
-  --grid-dot: rgba(17, 17, 19, 0.065);
-  --noise-opacity: 0.065;
-  --bg-patch-1: rgba(17, 17, 19, 0.12);
-  --bg-patch-2: rgba(17, 17, 19, 0.068);
-  --bg-patch-3: rgba(255, 255, 255, 0.65);
-  --bg-hatch: rgba(17, 17, 19, 0.065);
+  --border: #d4d4ce;
+  --border-strong: #b9b9b2;
+  --wireframe: rgba(17, 17, 19, 0.18);
+  --wireframe-hover: rgba(17, 17, 19, 0.38);
+  --wireframe-bracket: rgba(17, 17, 19, 0.36);
+  --nav-bg: rgba(244, 244, 241, 0.88);
+  --dot-primary: rgba(17, 17, 19, 0.22);
+  --dot-secondary: rgba(17, 17, 19, 0.1);
+  --dot-vignette: radial-gradient(ellipse 56% 68% at 52% 48%, rgba(244, 244, 241, 0.88) 0%, rgba(244, 244, 241, 0.35) 65%, rgba(244, 244, 241, 0.08) 100%);
+  --noise-opacity: 0.035;
   --knob-bg: #e7e7e3;
   --knob-cap: radial-gradient(circle at 32% 28%, #ffffff 0%, #ecece8 70%, #dcdcd6 100%);
   --knob-dot: #b8b8b0;
@@ -124,30 +122,12 @@ a {
   text-decoration: none;
 }
 
-/* Monochrome geometric & hatched print background */
+/* Wave Dot-Matrix Background */
 .app {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(122deg, var(--bg-patch-1) 0%, var(--bg-patch-1) 38%, transparent 38.4%),
-    linear-gradient(242deg, var(--bg-patch-2) 0%, var(--bg-patch-2) 52%, transparent 52.4%),
-    linear-gradient(154deg, transparent 52%, var(--bg-patch-3) 52.4%, var(--bg-patch-3) 86%, transparent 86.4%),
-    repeating-linear-gradient(
-      90deg,
-      var(--bg-hatch) 0px,
-      var(--bg-hatch) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    4px 100%,
-    22px 22px;
   color: var(--text);
   transition: background-color 220ms ease, color 220ms ease;
 }
@@ -155,12 +135,26 @@ a {
 .app::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -24px;
   z-index: 0;
   pointer-events: none;
-  opacity: var(--noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
+  background-image:
+    var(--dot-vignette),
+    radial-gradient(var(--dot-primary) 1.25px, transparent 1.35px),
+    radial-gradient(var(--dot-secondary) 1px, transparent 1.25px),
+    radial-gradient(var(--dot-primary) 1.1px, transparent 1.25px);
+  background-size:
+    100% 100%,
+    18px 22px,
+    27px 31px,
+    36px 24px;
+  background-position:
+    0 0,
+    0 0,
+    9px 11px,
+    18px 5px;
+  transform: skewY(-2.5deg) scale(1.03);
+  transform-origin: center center;
 }
 
 /* Navbar */
@@ -186,8 +180,7 @@ a {
   align-items: center;
   border-radius: 12px;
   background: var(--nav-bg);
-  border: 1px solid var(--border);
-  border-bottom: 1.5px solid var(--border-strong);
+  border: 1px dashed var(--wireframe-hover);
   overflow: visible;
 }
 
@@ -334,7 +327,7 @@ a {
   padding: 0;
   display: grid;
   place-items: center;
-  border: 1px solid transparent;
+  border: 1px dashed transparent;
   border-radius: 6px;
   background: transparent;
   color: var(--text);
@@ -342,8 +335,7 @@ a {
 }
 
 .nav-social:hover {
-  background: var(--surface);
-  border-color: var(--border);
+  border-color: var(--wireframe-hover);
   color: var(--ink);
 }
 
@@ -352,7 +344,7 @@ a {
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 1px dashed transparent;
   border-radius: 6px;
   background: transparent;
   cursor: pointer;
@@ -364,8 +356,7 @@ a {
 }
 
 .mobile-menu-btn.is-open {
-  background: var(--surface);
-  border-color: var(--border);
+  border-color: var(--wireframe-hover);
 }
 
 .mobile-menu-btn .bar {
@@ -487,8 +478,9 @@ a {
   will-change: transform;
 }
 
-/* Pure Wireframe Blocks */
+/* Refined Wireframe Blocks (no glass, no box fill) */
 .hero-intro {
+  position: relative;
   min-height: 132px;
   display: flex;
   align-items: center;
@@ -496,7 +488,7 @@ a {
   margin-top: 14px;
   padding: 20px;
   border: 1px dashed var(--wireframe);
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
   transition: border-color 180ms ease;
 }
@@ -634,7 +626,7 @@ a {
   align-items: center;
   gap: 4px;
   padding: 2px 7px;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe-hover);
   border-radius: 999px;
   background: var(--bg);
   color: var(--text);
@@ -701,13 +693,18 @@ a {
 
 .hero-tags span {
   padding: 3px 10px;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe);
   border-radius: 4px;
   color: var(--text);
   font-family: var(--font-heading);
   font-size: 13px;
   letter-spacing: 0.7px;
   background: transparent;
+  transition: border-color 150ms ease;
+}
+
+.hero-tags span:hover {
+  border-color: var(--wireframe-hover);
 }
 
 .hero-scroll {
@@ -715,7 +712,7 @@ a {
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe);
   border-radius: 6px;
   background: transparent;
   color: var(--ink);
@@ -724,6 +721,7 @@ a {
 
 .hero-scroll:hover {
   background: var(--ink);
+  border-style: solid;
   border-color: var(--ink);
   color: var(--bg);
 }
@@ -738,8 +736,13 @@ a {
   font-size: 12px;
   color: var(--muted);
   border: 1px dashed var(--wireframe);
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
+  transition: border-color 180ms ease;
+}
+
+.hero-status:hover {
+  border-color: var(--wireframe-hover);
 }
 
 .status-dot {
@@ -764,7 +767,7 @@ a {
   display: none;
 }
 
-/* Pure Wireframe Section Containers */
+/* Improved Wireframe Section Containers with Corner Ticks */
 .content-section,
 .github-section,
 .contact-section,
@@ -773,7 +776,7 @@ a {
   margin: 18px 0 0;
   padding: 24px 22px;
   border: 1px dashed var(--wireframe);
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
   overflow: visible;
   transition: border-color 180ms ease;
@@ -857,7 +860,7 @@ a {
   padding: 6px;
   flex-shrink: 0;
   color: var(--ink);
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe);
   border-radius: 6px;
   background: transparent;
 }
@@ -990,7 +993,7 @@ a {
   align-items: center;
   gap: 7px;
   padding: 5px 11px;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe);
   border-radius: 5px;
   background: transparent;
   color: var(--ink);
@@ -1001,7 +1004,7 @@ a {
 }
 
 .skill-tag:hover {
-  border-color: var(--ink);
+  border-color: var(--wireframe-hover);
 }
 
 .skill-tag-icon {
@@ -1017,7 +1020,7 @@ a {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-top: 1px solid var(--border);
+  border-top: 1px dashed var(--wireframe);
 }
 
 .project-card {
@@ -1027,7 +1030,7 @@ a {
   width: 100%;
   min-width: 0;
   padding: 18px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--wireframe);
 }
 
 .project-card:last-child {
@@ -1041,7 +1044,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe);
   border-radius: 5px;
   font-family: var(--font-heading);
   font-size: 15px;
@@ -1076,7 +1079,7 @@ a {
 
 .project-tech span {
   padding: 3px 9px;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--wireframe);
   border-radius: 4px;
   color: var(--text);
   font-family: var(--font-heading);
@@ -1134,7 +1137,7 @@ a {
   gap: 14px;
   width: 100%;
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--wireframe);
   color: var(--ink);
 }
 
@@ -1395,7 +1398,7 @@ a {
   width: 64px;
   height: 64px;
   padding: 5px;
-  border: 1px solid var(--border-strong);
+  border: 1px dashed var(--wireframe-hover);
   border-radius: 50%;
   background: var(--knob-bg);
   cursor: pointer;
@@ -1407,6 +1410,7 @@ a {
 }
 
 .knob-button:hover {
+  border-style: solid;
   border-color: var(--ink);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
 }
@@ -1473,7 +1477,7 @@ a {
   top: 0;
   left: 0;
   padding: 4px 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px dashed var(--wireframe-hover);
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
@@ -1487,12 +1491,14 @@ a {
 }
 
 .knob-ring-card:hover {
+  border-style: solid;
   border-color: var(--ink);
   color: var(--ink);
 }
 
 .knob-ring-card.is-active {
   background: var(--ink);
+  border-style: solid;
   border-color: var(--ink);
   color: var(--bg);
 }
@@ -1563,7 +1569,7 @@ a {
     right: 0;
     width: 190px;
     padding: 8px;
-    border: 1px solid var(--border);
+    border: 1px dashed var(--wireframe-hover);
     border-radius: 10px;
     background: var(--surface);
     z-index: 1001;
@@ -1617,7 +1623,7 @@ a {
     justify-content: center;
     gap: 5px;
     padding: 7px;
-    border: 1px solid var(--border);
+    border: 1px dashed var(--wireframe);
     border-radius: 6px;
     background: var(--bg);
     color: var(--ink);
