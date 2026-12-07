@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Roboto+Condensed:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Caveat:wght@400;500&display=swap');
 
 :root {
-  --font-main: "Roboto Condensed", sans-serif;
-  --font-heading: "Bangers", cursive, sans-serif;
+  --font-main: "Anton", sans-serif;
+  --font-heading: "Anton", sans-serif;
   --font-logo: "Instrument Serif", serif;
   --font-quote: "Cormorant Garamond", serif;
   --font-hand: "Caveat", cursive;
   --bg: #08090a;
   --surface: #121316;
   --ink: #f5f5f5;
-  --text: #d4d4d8;
-  --muted: #9a9aa0;
+  --text: #b8b8c0;
+  --muted: #7d7d86;
   --border: #24262b;
   --border-strong: #383b43;
   --wireframe: rgba(255, 255, 255, 0.16);
@@ -39,8 +39,8 @@ html[data-theme="light"] {
   --bg: #f4f4f1;
   --surface: #e9e9e5;
   --ink: #111113;
-  --text: #27272a;
-  --muted: #68686e;
+  --text: #3a3a40;
+  --muted: #76767e;
   --border: #d4d4ce;
   --border-strong: #b9b9b2;
   --wireframe: rgba(17, 17, 19, 0.18);
@@ -88,6 +88,9 @@ body,
 body {
   overflow-x: clip;
   font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -107,8 +110,8 @@ h6 {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-weight: 400;
-  letter-spacing: 1.2px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 button,
@@ -440,9 +443,10 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-family: var(--font-heading);
-  font-size: 14px;
-  letter-spacing: 1.8px;
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
   color: var(--muted);
   pointer-events: none;
 }
@@ -608,8 +612,9 @@ a {
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 12px;
-  letter-spacing: 1.2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
   line-height: 1;
   color: #171717;
 }
@@ -631,9 +636,10 @@ a {
   border-radius: 999px;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-heading);
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-family: var(--font-main);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
@@ -672,17 +678,21 @@ a {
 
 .hero-name h1 {
   font-family: var(--font-heading);
-  font-size: clamp(32px, 4.4vw, 44px);
+  font-size: clamp(30px, 4.2vw, 42px);
+  font-weight: 700;
   line-height: 1.05;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.1px;
   color: var(--ink);
 }
 
 .hero-text > p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
+  line-height: 1.6;
 }
 
 .hero-tags {
@@ -697,9 +707,10 @@ a {
   border: 1px dashed var(--wireframe);
   border-radius: 4px;
   color: var(--text);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  letter-spacing: 1px;
+  font-family: var(--font-main);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.7px;
   background: transparent;
   transition: border-color 150ms ease;
 }
@@ -734,7 +745,10 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--font-main);
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
   color: var(--muted);
   border: 1px dashed var(--wireframe);
   border-radius: 6px;
@@ -760,8 +774,9 @@ a {
   gap: 5px;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 16px;
-  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
 }
 
 .section-divider {
@@ -792,18 +807,20 @@ a {
 
 .content-section h2,
 .section-heading h2 {
-  font-size: clamp(26px, 3.4vw, 36px);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
 }
 
 .eyebrow {
   display: inline-block;
   margin-bottom: 6px;
   color: var(--muted);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  letter-spacing: 2px;
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
 }
 
 .section-heading {
@@ -816,9 +833,10 @@ a {
 
 .section-heading > a {
   color: var(--text);
-  font-family: var(--font-heading);
-  font-size: 16px;
-  letter-spacing: 1px;
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.7px;
 }
 
 .section-heading > a:hover,
@@ -851,7 +869,10 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13.5px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
   color: var(--text);
 }
 
@@ -876,8 +897,12 @@ a {
 
 .about-content p {
   margin: 0 0 12px;
-  font-size: 14px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
   line-height: 1.75;
+  color: var(--text);
 }
 
 .about-content p:last-of-type {
@@ -887,9 +912,9 @@ a {
 .about-content strong {
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 18px;
-  letter-spacing: 0.8px;
-  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  font-weight: 700;
 }
 
 .text-link {
@@ -898,8 +923,9 @@ a {
   gap: 5px;
   margin-top: 8px;
   font-family: var(--font-heading);
-  font-size: 17px;
-  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
   color: var(--ink);
 }
 
@@ -908,9 +934,10 @@ a {
   justify-content: space-between;
   margin-bottom: 8px;
   color: var(--muted);
-  font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 1.2px;
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
 }
 
 .heatmap {
@@ -956,7 +983,10 @@ a {
   gap: 10px;
   margin-top: 12px;
   color: var(--muted);
+  font-family: var(--font-main);
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
 }
 
 .heat-legend {
@@ -978,8 +1008,9 @@ a {
 
 .skill-category h3 {
   margin-bottom: 10px;
-  font-size: 19px;
-  letter-spacing: 1.2px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
   color: var(--muted);
 }
 
@@ -997,15 +1028,17 @@ a {
   border: 1px dashed var(--wireframe);
   border-radius: 5px;
   background: transparent;
-  color: var(--ink);
-  font-family: var(--font-heading);
-  font-size: 15px;
-  letter-spacing: 1px;
-  transition: border-color 150ms ease;
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
 .skill-tag:hover {
   border-color: var(--wireframe-hover);
+  color: var(--ink);
 }
 
 .skill-tag-icon {
@@ -1048,7 +1081,8 @@ a {
   border: 1px dashed var(--wireframe);
   border-radius: 5px;
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--ink);
   background: transparent;
 }
@@ -1059,14 +1093,18 @@ a {
 
 .project-details h3 {
   margin-bottom: 6px;
-  font-size: 23px;
-  letter-spacing: 1px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
 }
 
 .project-details p {
   max-width: 580px;
   margin: 0 0 12px;
-  font-size: 13.5px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
   line-height: 1.65;
   color: var(--muted);
 }
@@ -1083,9 +1121,10 @@ a {
   border: 1px dashed var(--wireframe);
   border-radius: 4px;
   color: var(--text);
-  font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 0.8px;
+  font-family: var(--font-main);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
   background: transparent;
 }
 
@@ -1102,8 +1141,9 @@ a {
   gap: 6px;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 16px;
-  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
 }
 
 .contact-grid {
@@ -1114,15 +1154,19 @@ a {
 }
 
 .contact-info h2 {
-  font-size: clamp(32px, 4.2vw, 44px);
+  font-size: clamp(28px, 3.8vw, 38px);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
 }
 
 .contact-info > p {
   max-width: 390px;
   margin: 10px 0 0;
-  font-size: 13.5px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -1159,13 +1203,17 @@ a {
 
 .contact-row-title {
   font-family: var(--font-heading);
-  font-size: 20px;
-  letter-spacing: 1px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
   color: var(--ink);
 }
 
 .contact-row-sub {
+  font-family: var(--font-main);
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
   color: var(--muted);
 }
 
@@ -1251,9 +1299,11 @@ a {
 
 .footer-copy {
   margin: 0;
-  font-size: 12.5px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 400;
   color: var(--muted);
-  letter-spacing: 0.2px;
+  letter-spacing: 0.4px;
 }
 
 .footer-heart {
@@ -1270,7 +1320,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12.5px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
   color: var(--muted);
   transition: color 150ms ease;
 }
@@ -1482,9 +1535,10 @@ a {
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  letter-spacing: 1px;
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.7px;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -1596,8 +1650,9 @@ a {
     padding: 8px 10px;
     border-radius: 6px;
     font-family: var(--font-heading);
-    font-size: 18px;
-    letter-spacing: 1.2px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
     color: var(--ink);
   }
 
@@ -1628,9 +1683,10 @@ a {
     border-radius: 6px;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-heading);
-    font-size: 15px;
-    letter-spacing: 1px;
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.6px;
   }
 
   .hero-art {
@@ -1643,8 +1699,8 @@ a {
 
   .art-top,
   .art-bottom {
-    font-size: 12px;
-    letter-spacing: 1.2px;
+    font-size: 10.5px;
+    letter-spacing: 1px;
   }
 
   .hero-intro {
@@ -1671,18 +1727,18 @@ a {
   }
 
   .stamp-title {
-    font-size: 10px;
-    letter-spacing: 1px;
+    font-size: 9px;
+    letter-spacing: 0.9px;
   }
 
   .avatar-flip-badge {
     bottom: -16px;
-    font-size: 10px;
+    font-size: 8.5px;
     padding: 1px 6px;
   }
 
   .hero-name h1 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .hero-scroll {
@@ -1735,15 +1791,15 @@ a {
   .project-number {
     width: 26px;
     height: 26px;
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .project-details h3 {
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .contact-info h2 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .quote-text {
